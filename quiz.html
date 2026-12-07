@@ -4,127 +4,149 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Can you spot the trap? Scam quiz | CyberAware Initiative</title>
-<meta name="description" content="A 2-minute quiz with real scam situations people face everywhere. Test how well you spot the trap.">
+<meta name="description" content="A quick scam quiz with real situations from Nigeria. Practise in 2 minutes, or take the full pre and post-session test.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d1b26;--card:#eaf0f5;--ink:#0d1b26;--mut:#4a5b6b;--soft:#fff;--gold:#c9962f;--goldl:#e3b95a;--line:#d5dee6;--gd:#7a5410;--ok:#1f7a52;--okb:#e3f4ec;--no:#b3392a;--nob:#fbe9e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a141d;--card:#14283a;--ink:#e9eff5;--mut:#9db0c2;--soft:#1b3248;--line:#243a4e;--gd:#e3b95a;--ok:#6fd1a0;--okb:#17382e;--no:#ff9d8c;--nob:#3a2224}}
+:root{--bg:#0d1b26;--card:#eaf0f5;--ink:#0d1b26;--mut:#44566a;--soft:#fff;--gold:#c9962f;--goldl:#e3b95a;--line:#d5dee6;--gd:#7a5410;--ok:#1f7a52;--okb:#e3f4ec;--no:#b3392a;--nob:#fbe9e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a141d;--card:#14283a;--ink:#e9eff5;--mut:#a9bbcc;--soft:#1b3248;--line:#243a4e;--gd:#e3b95a;--ok:#6fd1a0;--okb:#17382e;--no:#ff9d8c;--nob:#3a2224}}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
 body{background:radial-gradient(800px 420px at 85% 0,rgba(201,150,47,.2),transparent 60%),var(--bg);color:var(--ink);font:400 16px/1.55 Outfit,system-ui,sans-serif;padding:clamp(10px,3vw,40px)}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.page{max-width:1000px;margin:auto;background:var(--card);padding:clamp(12px,2.6vw,30px);border-radius:4px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#0d1b26;color:#fff;border:0;border-radius:999px;padding:12px 24px;font:500 15px Outfit,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{background:#e3b95a;color:#1b1304}}
-.btn.gold{background:var(--gold);color:#1b1304}.btn.gold:hover{background:var(--goldl)}
-.btn.out{background:none;color:var(--ink);border:1px solid var(--line)}
-@media(hover:hover){.btn:hover{transform:translateY(-1px)}}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(12px,2vw,20px)}
-nav .lg{font-size:22px;font-weight:500;text-decoration:none;letter-spacing:-.02em}
+.page{max-width:1000px;margin:auto;background:var(--card);padding:clamp(12px,2.6vw,30px);border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:#0d1b26;color:#fff;border:0;border-radius:999px;padding:12px 24px;font:500 15px Outfit,sans-serif;text-decoration:none;cursor:pointer}
+.btn.gold{background:var(--gold);color:#1b1304}.btn.out{background:none;color:var(--ink);border:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 nav .btn{padding:9px 18px;font-size:14px}
-.hero{border-radius:26px;color:#fff;text-align:center;padding:clamp(36px,7vw,72px) clamp(18px,4vw,40px);background:radial-gradient(600px 320px at 85% 8%,rgba(201,150,47,.38),transparent 65%),linear-gradient(160deg,#14283a,#0d1b26)}
-.hero h1{font-weight:300;font-size:clamp(32px,5.2vw,56px);line-height:1.1;letter-spacing:-.02em;margin-bottom:14px;text-wrap:balance}
-.hero p{font-weight:300;font-size:clamp(15px,1.5vw,18px);max-width:50ch;margin:auto;opacity:.92}
-.qwrap{padding:clamp(20px,4vw,40px) 0 clamp(8px,2vw,20px)}
+.lg{display:flex;align-items:center;text-decoration:none;font-size:22px;font-weight:500}
+.lg img{height:70px;width:auto;max-width:200px;object-fit:contain}
+.hero{border-radius:26px;color:#fff;text-align:center;padding:clamp(34px,7vw,64px) clamp(18px,4vw,40px);background:radial-gradient(600px 320px at 85% 8%,rgba(201,150,47,.38),transparent 65%),linear-gradient(160deg,#14283a,#0d1b26)}
+.hero h1{font-weight:300;font-size:clamp(32px,5.2vw,54px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+.hero p{font-weight:300;font-size:clamp(15px,1.5vw,18px);max-width:50ch;margin:auto}
+.qwrap{padding:clamp(20px,4vw,36px) 0 8px}
 .card{background:var(--soft);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,4vw,38px);max-width:760px;margin:auto}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;font-size:14px;color:var(--mut)}
 .pill{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;color:var(--ink)}
-.dots{display:flex;gap:6px;margin-bottom:24px}
-.dots i{flex:1;height:6px;border-radius:99px;background:var(--line);transition:background .3s}
+.dots{display:flex;gap:4px;margin-bottom:22px}
+.dots i{flex:1;height:6px;border-radius:99px;background:var(--line)}
 .dots i.d{background:var(--gold)}.dots i.c{background:var(--gold);opacity:.55}
-.sc{background:#f4f6f8;color:#16212b;border-radius:20px;padding:16px 18px;margin-bottom:20px;font-size:16px;box-shadow:0 14px 30px -20px rgba(0,0,0,.4)}
-.sc small{display:flex;justify-content:space-between;color:#6b7a88;font-size:13px;margin-bottom:6px}
-.q{font-weight:400;font-size:clamp(22px,3vw,28px);line-height:1.2;letter-spacing:-.015em;margin-bottom:16px}
+.sc{background:#f4f6f8;color:#16212b;border-radius:20px;padding:16px 18px;margin-bottom:20px}
+.sc small{display:block;color:#556473;font-size:13px;margin-bottom:6px}
+.q{font-weight:400;font-size:clamp(21px,3vw,27px);line-height:1.22;margin-bottom:16px}
 .ctx{color:var(--mut);font-size:14px;margin-bottom:8px}
 .opts{display:grid;gap:10px;margin-bottom:18px}
-.opt{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;font:inherit;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;transition:border-color .2s,background .2s}
+.opt{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;font:inherit;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
 .opt:before{content:attr(data-l);width:28px;height:28px;border-radius:50%;background:#0d1b26;color:#e3b95a;display:grid;place-items:center;font-size:13px;font-weight:500}
-.opt:hover:not(:disabled){border-color:var(--gold)}
-.opt:disabled{cursor:default}
+.opt:hover:not(:disabled){border-color:var(--gold)}.opt:disabled{cursor:default}
 .opt.ok{border-color:var(--ok);background:var(--okb)}.opt.no{border-color:var(--no);background:var(--nob)}
 .fb{display:none;border-radius:18px;padding:14px 18px;margin-bottom:18px;font-size:15.5px}
 .fb.show{display:block}.fb.ok{background:var(--okb);color:var(--ok)}.fb.no{background:var(--nob);color:var(--no)}
 .fb b{display:block;margin-bottom:2px}.fb span{color:var(--ink)}
-.start{text-align:center;padding:10px 0}
-.start h2,.res h2{font-weight:400;font-size:clamp(26px,4vw,36px);letter-spacing:-.02em;margin:10px 0}
-.start p{color:var(--mut);max-width:44ch;margin:0 auto 24px}
-.facts{display:flex;justify-content:center;gap:clamp(18px,5vw,44px);margin:0 0 26px;flex-wrap:wrap}
-.facts b{display:block;font-size:34px;font-weight:300;letter-spacing:-.02em}.facts span{color:var(--mut);font-size:14px}
-.score{font-size:clamp(64px,12vw,96px);font-weight:300;line-height:1;letter-spacing:-.03em;color:var(--gd)}
-.res{text-align:center}.res>p{color:var(--mut);max-width:44ch;margin:0 auto}
+.start{text-align:center}
+.start h2,.res h2{font-weight:400;font-size:clamp(26px,4vw,34px);letter-spacing:-.02em;margin:10px 0}
+.start>p{color:var(--mut);max-width:46ch;margin:0 auto 20px}
+.modes{display:grid;gap:10px;margin:0 auto 22px;max-width:520px;text-align:left;border:0;padding:0}
+.modes label{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;background:var(--card)}
+.modes label:has(input:checked){border-color:var(--gold)}
+.modes input{margin-top:4px;accent-color:#c9962f}
+.modes b{display:block;font-weight:500}.modes span{color:var(--mut);font-size:14px}
+.note{color:var(--mut);font-size:13.5px;margin-top:14px}
+.score{font-size:clamp(60px,12vw,92px);font-weight:300;line-height:1;color:var(--gd)}
+.res{text-align:center}.res>p{color:var(--mut);max-width:46ch;margin:0 auto}
+.cmp{display:flex;justify-content:center;gap:24px;margin:18px 0;flex-wrap:wrap}
+.cmp div{background:var(--card);border-radius:18px;padding:12px 22px}.cmp b{display:block;font-size:28px;font-weight:400}.cmp span{font-size:14px;color:var(--mut)}
 .miss{text-align:left;margin:24px 0;padding:18px 20px;background:var(--card);border-radius:20px}
 .miss h3{font-weight:500;font-size:20px;margin-bottom:8px}
-.miss ul{padding-left:20px;color:var(--mut);font-size:15px}.miss li+li{margin-top:6px}
-.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-@media(max-width:520px){.acts .btn,.card .btn{width:100%}.nav .btn{padding:8px 14px}}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 0 6px;color:var(--mut);font-size:14px}
+.miss ul{padding-left:20px;color:var(--mut);font-size:15px}.miss li+li{margin-top:8px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@media(max-width:520px){.acts .btn,.card .btn{width:100%}.lg img{height:44px}}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px 0 6px;color:var(--mut);font-size:14px}
 footer a{text-decoration:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
-.lg{display:flex;align-items:center}
-.lg img{height:100px;width:auto;max-width:180px;object-fit:contain;display:block}
-@media(max-width:480px){.lg img{height:34px}}
 </style>
 </head>
 <body>
 <div class="page">
 <nav><a class="lg" href="index.html" aria-label="CyberAware home"><img src="img/cyberlogo.png" alt="CyberAware" onerror="this.replaceWith(document.createTextNode('CyberAware'))"></a><a class="btn out" href="index.html">&larr; Back to home</a></nav>
-
-<header class="hero"><h1>Can you spot the trap?</h1><p id="sub">Real scam situations people face every day, wherever they live. Pick the best response and learn why as you go.</p></header>
-
-<div class="qwrap"><div class="card" id="app" aria-live="polite"></div></div>
-
-<footer><div>&copy; <span id="yr"></span> CyberAware Initiative.</div><a href="series.html">Watch previous series</a></footer>
+<header class="hero"><h1>Can you spot the trap?</h1><p>Real scam situations from Nigeria. Pick the best response and learn why as you go.</p></header>
+<main class="qwrap"><div class="card" id="app" aria-live="polite"></div></main>
+<footer><div>&copy; <span id="yr"></span> CyberAware Initiative. <a href="impact.html">Impact and evidence</a> &middot; <a href="privacy.html">Privacy notice</a></div><a href="series.html">Watch the Cyber Trap Series</a></footer>
 </div>
 
 <script>
-const $=s=>document.querySelector(s),
-esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('#yr').textContent=new Date().getFullYear();
 
-/* ===== EDIT HERE: questions. scene = message shown (optional), from = label, a = correct option number (from 0) ===== */
+/* Topic -> what to read next (shown only for topics the person missed) */
+const REC={
+phish:["Phishing and fake links","Never tap links in texts or calls about your account. Open your bank's app yourself.","index.html#traps"],
+otp:["OTPs, PINs and BVN","Codes and PINs are never shared, even with someone who sounds official.","index.html#traps"],
+fake:["Fake money alerts and payments","Confirm payments only in your own bank app, and never refund on a stranger's word.","index.html#traps"],
+imp:["Impersonation","Verify requests for money through a number or account you already trust.","index.html#traps"],
+adv:["Advance-fee scams","Real jobs, loans and grants do not charge you before paying you.","index.html#traps"],
+acct:["Account protection","Use unique passwords and two-step verification on email, banking and WhatsApp.","index.html#words"],
+psy:["How scams work on the mind","Pause before acting. Urgency and fear are the scammer's tools.","index.html#series"]};
+
+/* d: B = beginner, I = intermediate. t: topic. a: index of correct option (from 0) */
 const Q=[
-{from:"SMS from unknown number",scene:"URGENT: your account will be blocked today. Verify here: secure-acct-verify.co/login and send your PIN and OTP.",q:"What is the best response?",o:["Click the link quickly so the account is not blocked","Reply with your PIN, but not the OTP","Ignore the link and check with your bank through its official app or number","Forward the link to friends so they can verify too"],a:2,why:"Banks never ask for your PIN, password or one-time code (OTP) by text. The fake urgency and unfamiliar link are the trap. Always contact your bank through channels you already trust."},
-{from:"Phone call",scene:"\"Good afternoon, I am calling from your bank. A reversal is ready, please read me the code we just sent you.\"",q:"What should you do?",o:["Read the code, since the caller knows you banked with them","Hang up and never share the code with anyone","Share only the first three digits","Ask the caller to send the code again"],a:1,why:"That code is the key to your account. No real bank staff will ever ask for an OTP. Hang up and call your bank yourself."},
-{from:"Job advert on social media",scene:"Earn $500 daily from your phone. Limited slots! Pay a small registration fee to start today.",q:"What is the red flag?",o:["The pay is in dollars","It is advertised on social media","You are asked to pay before you earn anything","It says it is for phone users"],a:2,why:"Real employers do not charge you to work. Upfront fees, big pay for little effort and limited slots are classic advance-fee scam signs."},
-{from:"Buyer on your online shop",scene:"Buyer sends a screenshot of a transfer alert and says: \"Money sent, please release the item, I am in a hurry.\"",q:"Before handing over the item, you should:",o:["Trust the screenshot, because it looks real","Check your own bank app or account to confirm the money arrived","Ask the buyer to send a second screenshot","Release half the order first"],a:1,why:"Screenshots are easy to fake. Only your own bank app or statement proves money arrived."},
-{from:"Account protection",scene:"",q:"Which setup protects your account best?",o:["One easy password you can remember for every account","The same strong password everywhere, with SMS codes","A unique password plus multifactor authentication from an authenticator app","A long password based on your birthday"],a:2,why:"Unique passwords stop one leak from opening every account. Multifactor authentication from an authenticator app adds a second lock that scammers cannot easily copy."},
-{from:"Message from a friend on social media",scene:"\"Hey, I am stranded and my card is blocked. Please send $50 to this account, I will pay back tonight.\"",q:"What is the safest move?",o:["Send the money, it is your friend","Ask a personal question in the same chat","Call your friend on the number you already have, before sending anything","Send half to be safe"],a:2,why:"Hacked or cloned accounts are often used to beg friends for money. Confirm through a separate channel you already trust."},
-{from:"Chat from \"your boss\" on a new number",scene:"\"I am in a meeting and cannot talk. Buy five gift cards for a client and send me the codes. I will refund you today.\"",q:"What is going on?",o:["A normal request from a busy manager","Impersonation scam: someone is pretending to be your boss","A test from your bank","A system error"],a:1,why:"Scammers copy a boss's name and photo, then push you to act in secret and fast. Verify with your boss using a number you already have."},
-{from:"The psychology of scams",scene:"",q:"Why do even smart, careful people fall for scams?",o:["Scammers target only careless people","Scammers trigger urgency, fear or trust so you act before you think","Smart people do not read messages carefully","It is mostly bad luck"],a:1,why:"Scams are built to hijack emotions, not to beat your intelligence. The best defence is a pause: slow down and verify before you act. We cover this in our next series."}
+{d:"B",t:"phish",from:"SMS from unknown number",scene:"URGENT: your account will be blocked today. Verify here: secure-acct-verify.co/login and send your PIN and OTP.",q:"What is the best response?",o:["Click the link quickly so the account is not blocked","Reply with your PIN, but not the OTP","Ignore the link and contact your bank through its official app or number","Forward the link to friends so they can verify too"],a:2,why:"Banks never ask for your PIN, password or OTP by text. The fake urgency and strange link are the trap. Contact your bank only through channels you already trust."},
+{d:"B",t:"otp",from:"Phone call",scene:"\"Good afternoon, I am calling from your bank. A reversal is ready, please read me the code we just sent you.\"",q:"What should you do?",o:["Read the code, since the caller knows your bank","Hang up and never share the code with anyone","Share only the first three digits","Ask the caller to send the code again"],a:1,why:"That code is the key to your account. No real bank staff will ask for an OTP. Hang up and call your bank yourself."},
+{d:"B",t:"adv",from:"Job advert on social media",scene:"Earn $500 daily from your phone. Limited slots! Pay a small registration fee to start today.",q:"What is the red flag?",o:["The pay is in dollars","It is advertised on social media","You are asked to pay before you earn anything","It says it is for phone users"],a:2,why:"Real employers do not charge you to work. Upfront fees, big pay for little effort and limited slots are classic advance-fee signs."},
+{d:"B",t:"fake",from:"Buyer on your online shop",scene:"Buyer sends a screenshot of a transfer alert: \"Money sent, please release the item, I am in a hurry.\"",q:"Before handing over the item, you should:",o:["Trust the screenshot, because it looks real","Check your own bank app to confirm the money arrived","Ask for a second screenshot","Release half the order first"],a:1,why:"Screenshots are easy to fake. Only your own bank app or statement proves money arrived."},
+{d:"B",t:"acct",from:"Account protection",scene:"",q:"Which setup protects your account best?",o:["One easy password you can remember for every account","The same strong password everywhere","A unique password plus two-step verification from an authenticator app","A long password based on your birthday"],a:2,why:"Unique passwords stop one leak from opening every account. Two-step verification adds a second lock scammers cannot easily copy."},
+{d:"B",t:"imp",from:"Message from a friend on social media",scene:"\"Hey, I am stranded and my card is blocked. Please send N20,000 to this account, I will pay back tonight.\"",q:"What is the safest move?",o:["Send the money, it is your friend","Ask a personal question in the same chat","Call your friend on the number you already have before sending anything","Send half to be safe"],a:2,why:"Hacked or cloned accounts are often used to beg friends for money. Confirm through a separate channel you already trust."},
+{d:"I",t:"imp",from:"Chat from \"your boss\" on a new number",scene:"\"I am in a meeting and cannot talk. Buy five gift cards for a client and send me the codes. I will refund you today.\"",q:"What is going on?",o:["A normal request from a busy manager","An impersonation scam: someone is pretending to be your boss","A test from your bank","A system error"],a:1,why:"Scammers copy a boss's name and photo, then push you to act in secret and fast. Verify using a number you already have."},
+{d:"I",t:"psy",from:"The psychology of scams",scene:"",q:"Why do even smart, careful people fall for scams?",o:["Scammers target only careless people","Scammers trigger urgency, fear or trust so you act before you think","Smart people do not read messages carefully","It is mostly bad luck"],a:1,why:"Scams are built to hijack emotions, not beat your intelligence. The best defence is a pause: slow down and verify before you act."},
+{d:"I",t:"fake",from:"Stranger on the phone and SMS",scene:"A credit alert appears. Then a call: \"Sorry, I sent N50,000 to your account by mistake. Please send it back to this number.\"",q:"What should you do?",o:["Send it back at once to be fair","Check your bank app. If money did arrive, tell your bank and let them handle any reversal","Send half back and keep half","Give the caller your account details so they can reverse it"],a:1,why:"Many \"wrong transfer\" calls follow a fake alert, so nothing actually arrived. If money did arrive, your bank can reverse it safely. Never refund a stranger yourself."},
+{d:"I",t:"otp",from:"WhatsApp message",scene:"\"Hi, I sent my verification code to your number by mistake. Please forward it to me quickly.\"",q:"What is the safest response?",o:["Forward it, it is only a code","Do not share it. Anyone asking for a code is trying to take over a WhatsApp account","Share it only if the sender is in your contacts","Reply asking them to resend it"],a:1,why:"A verification code lets someone register your number on their phone. Sharing it can hand over your WhatsApp account. Contacts can be hacked too, so verify by a phone call."},
+{d:"I",t:"adv",from:"Social media post",scene:"Register for a N50,000 empowerment grant. Share your BVN and card details and pay N2,000 processing fee.",q:"What does this show?",o:["A real government programme, because it has a registration step","An advance-fee and data-theft scam","A bank promotion","A safe offer if many people are sharing it"],a:1,why:"Genuine grants do not ask for BVN, card details or fees. Many people sharing a post does not make it real."},
+{d:"I",t:"phish",from:"Instant loan app",scene:"Get N100,000 in five minutes! The app asks permission to read your contacts, photos and messages.",q:"What is the main risk?",o:["The app may be slow","It may misuse your data and harass your contacts if you cannot repay","Loan apps are always safe if listed online","None, because permissions are normal"],a:1,why:"Some loan apps collect contacts and photos to pressure borrowers. Check that a lender is licensed, and refuse permissions it does not need."}
 ];
 
-let order=[],n=0,score=0,missed=[],locked=false;
+const LS='cyberaware_scores';
+const rd=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}};
+const wr=(k,v)=>{try{const o=rd();o[k]=v;localStorage.setItem(LS,JSON.stringify(o))}catch(e){}};
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+let order=[],n=0,score=0,missed=[],locked=false,mode='practice';
 const app=$('#app'),L='ABCD';
 const bar=(d,c)=>`<div class="dots" aria-hidden="true">${order.map((_,i)=>`<i class="${i<d?'d':i===c?'c':''}"></i>`).join('')}</div>`;
 
-function start(){order=Q;app.innerHTML=`<div class="start"><span class="pill">Scam quiz</span><h2>Ready to test yourself?</h2><p>Your answers stay on your device, and every question explains the right answer.</p><div class="facts"><div><b>${Q.length}</b><span>Questions</span></div><div><b>2 min</b><span>To finish</span></div><div><b>0</b><span>Sign-ups needed</span></div></div><button class="btn gold" id="go">Start quiz</button></div>`;$('#go').onclick=begin}
-function begin(){order=[...Q].sort(()=>Math.random()-.5);n=0;score=0;missed=[];ask()}
+function start(){
+app.innerHTML=`<div class="start"><span class="pill">Scam quiz</span><h2>Ready to test yourself?</h2><p>Every question explains the right answer, then you get tips on what to read next.</p>
+<fieldset class="modes"><legend class="ctx" style="margin-bottom:8px">Choose a quiz</legend>
+<label><input type="radio" name="md" value="practice" checked><div><b>Quick practice</b><span>6 random questions, about 2 minutes.</span></div></label>
+<label><input type="radio" name="md" value="pre"><div><b>Before a session (pre-test)</b><span>All ${Q.length} questions. Your score is saved on this device.</span></div></label>
+<label><input type="radio" name="md" value="post"><div><b>After a session (post-test)</b><span>All ${Q.length} questions. Compares with your pre-test on this device.</span></div></label></fieldset>
+<button class="btn gold" id="go">Start quiz</button><p class="note">No sign-up needed. Scores stay on your device and are not sent to us.</p></div>`;
+$('#go').onclick=()=>{mode=document.querySelector('[name=md]:checked').value;begin()}}
+
+function begin(){order=mode==='practice'?shuf(Q).slice(0,6):shuf(Q);n=0;score=0;missed=[];ask()}
 function ask(){
-const t=order[n];locked=false;
-const idx=t.o.map((_,i)=>i).sort(()=>Math.random()-.5);
-app.innerHTML=`<div class="top"><span class="pill">Question ${n+1} of ${order.length}</span><span>Score: ${score}</span></div>${bar(n,n)}
-${t.scene?`<div class="sc"><small><span>${esc(t.from)}</span></small>${esc(t.scene)}</div>`:`<p class="ctx">${esc(t.from)}</p>`}
+const t=order[n];locked=false;const idx=shuf(t.o.map((_,i)=>i));
+app.innerHTML=`<div class="top"><span class="pill">Question ${n+1} of ${order.length}</span><span>${t.d==='B'?'Beginner':'Intermediate'} &middot; Score ${score}</span></div>${bar(n,n)}
+${t.scene?`<div class="sc"><small>${esc(t.from)}</small>${esc(t.scene)}</div>`:`<p class="ctx">${esc(t.from)}</p>`}
 <h2 class="q">${esc(t.q)}</h2><div class="opts">${idx.map((i,k)=>`<button class="opt" data-l="${L[k]}" data-i="${i}">${esc(t.o[i])}</button>`).join('')}</div>
 <div class="fb" id="fb" role="status"></div><button class="btn gold" id="nx" hidden>${n+1===order.length?'See my result':'Next question'}</button>`;
-document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b,t));
-}
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b,t));}
 function pick(b,t){
-if(locked)return;locked=true;const i=+b.dataset.i,right=i===t.a;
+if(locked)return;locked=true;const right=+b.dataset.i===t.a;
 document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===t.a)x.classList.add('ok')});
 if(right)score++;else{b.classList.add('no');missed.push(t)}
 const fb=$('#fb');fb.className='fb show '+(right?'ok':'no');fb.innerHTML=`<b>${right?'Correct.':'Not quite.'}</b><span>${esc(t.why)}</span>`;
-const nx=$('#nx');nx.hidden=false;nx.focus();nx.onclick=()=>{n++;n<order.length?ask():finish()}
-}
+const nx=$('#nx');nx.hidden=false;nx.focus();nx.onclick=()=>{n++;n<order.length?ask():finish()}}
+
 function finish(){
 const tot=order.length,pct=score/tot;
-const lv=pct>=.85?['Sharp scam spotter','You caught almost every trap. Share what you know with family and friends.']:pct>=.6?['Almost there','Good instincts. A few traps still slipped through, so read the notes below.']:['Time to level up','Scammers count on this. The good news is that these traps are easy to learn.'];
+const lv=pct>=.85?['Sharp scam spotter','You caught almost every trap. Share what you know with family and friends.']:pct>=.6?['Almost there','Good instincts. A few traps slipped through, so see what to read next.']:['Time to level up','Scammers count on this. These traps are easy to learn.'];
+let cmp='';
+if(mode==='pre')wr('pre',{s:score,t:tot,d:new Date().toISOString().slice(0,10)});
+if(mode==='post'){wr('post',{s:score,t:tot});const p=rd().pre;
+cmp=p?`<div class="cmp"><div><b>${p.s}/${p.t}</b><span>Before (${esc(p.d)})</span></div><div><b>${score}/${tot}</b><span>After</span></div></div>`:`<p class="note">No pre-test found on this device, so there is nothing to compare yet.</p>`}
+const topics=[...new Set(missed.map(t=>t.t))];
 const msg=`I scored ${score}/${tot} on the CyberAware scam quiz. Can you spot the trap? ${location.origin}/quiz.html`;
-app.innerHTML=`<div class="res">${bar(tot,tot)}<div class="score">${score}/${tot}</div><h2>${lv[0]}</h2><p>${lv[1]}</p>
-${missed.length?`<div class="miss"><h3>Worth remembering</h3><ul>${missed.map(t=>`<li>${esc(t.why)}</li>`).join('')}</ul></div>`:'<div style="height:22px"></div>'}
-<div class="acts"><button class="btn gold" id="rt">Try again</button><a class="btn out" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Share your score</a><a class="btn out" href="series.html">Watch previous series</a><a class="btn out" href="index.html#join">Join the community</a></div></div>`;
-$('#rt').onclick=begin;
-}
+app.innerHTML=`<div class="res">${bar(tot,tot)}<div class="score">${score}/${tot}</div><h2>${lv[0]}</h2><p>${lv[1]}</p>${cmp}
+${topics.length?`<div class="miss"><h3>What to read next</h3><ul>${topics.map(k=>`<li><a href="${REC[k][2]}"><b>${REC[k][0]}.</b></a> ${esc(REC[k][1])}</li>`).join('')}</ul></div>`:'<div style="height:22px"></div>'}
+<div class="acts"><button class="btn gold" id="rt">Try again</button><a class="btn out" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Share your score</a><a class="btn out" href="series.html">Cyber Trap Series</a><a class="btn out" href="index.html#join">Join the community</a></div></div>`;
+$('#rt').onclick=start;}
 start();
 </script>
 </body>

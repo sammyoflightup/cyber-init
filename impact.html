@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Impact and evidence | CyberAware Initiative</title>
+<meta name="description" content="What CyberAware has done so far, how we measure learning, and our plans for sustainability and replication.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1b26;--card:#eaf0f5;--ink:#0d1b26;--mut:#44566a;--soft:#fff;--gold:#c9962f;--line:#d5dee6;--gd:#7a5410;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a141d;--card:#14283a;--ink:#e9eff5;--mut:#a9bbcc;--soft:#1b3248;--line:#243a4e;--gd:#e3b95a}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(800px 420px at 85% 0,rgba(201,150,47,.2),transparent 60%),var(--bg);color:var(--ink);font:400 16px/1.55 Outfit,system-ui,sans-serif;padding:clamp(10px,3vw,40px)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:50}.skip:focus{left:8px}
+.page{max-width:1100px;margin:auto;background:var(--card);padding:clamp(12px,2.6vw,30px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:#0d1b26;color:#fff;border-radius:999px;padding:11px 22px;font:500 15px Outfit,sans-serif;text-decoration:none}
+.btn.gold{background:var(--gold);color:#1b1304}.btn.out{background:none;color:var(--ink);border:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.lg{display:flex;align-items:center;text-decoration:none;font-size:22px;font-weight:500}
+.lg img{height:70px;width:auto;max-width:200px;object-fit:contain}
+.hero{border-radius:26px;color:#fff;text-align:center;padding:clamp(38px,7vw,68px) clamp(18px,4vw,40px);background:radial-gradient(600px 320px at 85% 8%,rgba(201,150,47,.38),transparent 65%),linear-gradient(160deg,#14283a,#0d1b26)}
+.hero h1{font-weight:300;font-size:clamp(32px,5.2vw,54px);line-height:1.1;letter-spacing:-.02em;margin:0 auto 14px;max-width:18ch}
+.hero p{font-weight:300;font-size:clamp(15px,1.5vw,18px);max-width:58ch;margin:auto}
+.sec{display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(20px,3vw,32px);padding:clamp(32px,6vw,52px) 0;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border:0}
+.pill{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px}
+.intro{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.intro p{font-size:clamp(19px,2vw,22px);line-height:1.4}
+@media(max-width:900px){.sec{grid-template-columns:1fr}}
+@media(min-width:901px){.intro{position:sticky;top:20px;align-self:start}}
+.g2,.g3{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+.c{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:8px;align-content:start}
+.c h3{font-weight:500;font-size:20px}
+.c p,.c li{font-size:15px;color:var(--mut)}
+.c ul{padding-left:18px;display:grid;gap:4px}
+.tag{justify-self:start;font-size:12.5px;border-radius:999px;padding:3px 12px;background:rgba(201,150,47,.2);color:var(--gd);font-weight:500}
+.tag.ok{background:#dff1e3;color:#1e5a2e}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--soft);border-radius:18px;overflow:hidden;min-width:480px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);color:var(--mut);vertical-align:top}
+th{color:var(--ink);font-weight:500}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:26px 0 6px;color:var(--mut);font-size:14px}
+footer a{text-decoration:none}
+@media(max-width:520px){.page{padding:12px}.lg img{height:44px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<nav aria-label="Main"><a class="lg" href="index.html" aria-label="CyberAware home"><img src="img/cyberlogo.png" alt="CyberAware" onerror="this.replaceWith(document.createTextNode('CyberAware'))"></a><a class="btn out" href="index.html">&larr; Back to home</a></nav>
+<main id="main">
+<header class="hero"><h1>Impact and evidence</h1><p>What we have done so far, how we measure whether people actually learn, and how we plan to keep going and grow. We update this page only with records we can show.</p></header>
+
+<section class="sec" id="done">
+  <div class="intro"><span class="pill">What we have done</span><p>Our baseline, stated plainly.</p></div>
+  <div>
+    <div class="tw"><table><thead><tr><th>Activity</th><th>Status</th><th>Evidence</th></tr></thead><tbody>
+      <tr><td>First online awareness campaign</td><td>Delivered. Fewer than 20 people reached</td><td>Topic and date being documented</td></tr>
+      <tr><td>Cyber Trap Series, Session 1 (12 July 2025)</td><td>Completed</td><td><a href="series.html">Series page</a>, slides</td></tr>
+      <tr><td>Scam-spotting quiz (12 questions, Nigerian scenarios)</td><td>Live</td><td><a href="quiz.html">Take the quiz</a></td></tr>
+      <tr><td>Cyber Trap Series, Session 2</td><td>Upcoming, date to be announced</td><td><a href="series.html">Series page</a></td></tr>
+      <tr><td>SafeSell Nigeria pilot, Uyo</td><td>In development</td><td><a href="safesell.html">SafeSell page</a></td></tr></tbody></table></div>
+    <p class="note">We have not yet published beneficiary totals, assessment scores or partner names, because we have not finished verifying them.</p>
+  </div>
+</section>
+
+<section class="sec" id="measure">
+  <div class="intro"><span class="pill">How we measure</span><p>Attendance shows reach. Better scores show learning. We track both.</p></div>
+  <div class="g2">
+    <div class="c"><h3>What we count</h3><ul><li>People registered and people who attend</li><li>Assessments completed</li><li>Locations and groups reached</li><li>Learning resources used</li></ul></div>
+    <div class="c"><h3>What shows learning</h3><ul><li>Pre-session and post-session quiz scores</li><li>Self-reported confidence</li><li>A follow-up check after about 30 days</li><li>Participant feedback</li></ul></div>
+    <div class="c"><h3>Evidence we keep</h3><ul><li>Registration and attendance records</li><li>Quiz results and feedback forms</li><li>Session recordings and slides</li><li>Facilitator reports</li></ul></div>
+    <div class="c"><h3>Our rules</h3><ul><li>We publish totals, not names</li><li>Photos and testimonials only with consent</li><li>We collect only what we need</li><li>Figures are added only once verified</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" id="align">
+  <div class="intro"><span class="pill">Alignment</span><p>The global goals our work is designed to support.</p></div>
+  <div class="g2">
+    <div class="c"><h3>WSIS Action Line C5</h3><p>Building confidence and security in the use of ICTs. This is our main focus.</p></div>
+    <div class="c"><h3>Global Digital Compact</h3><p>Digital trust and safety, and capacity building.</p></div>
+    <div class="c"><h3>SDG 4 and SDG 8</h3><p>Accessible digital safety education, and safer participation for small businesses.</p></div>
+    <div class="c"><h3>SDG 9 and SDG 16</h3><p>Trust in digital infrastructure, and awareness of online fraud.</p></div>
+  </div>
+  <p class="note" style="grid-column:1/-1">This shows what we aim to contribute to. It is not a claim that we have achieved these goals.</p>
+</section>
+
+<section class="sec" id="grow">
+  <div class="intro"><span class="pill">Sustainability and replication</span><p>Built so other communities can run it, and so it does not depend on one person.</p></div>
+  <div class="g2">
+    <div class="c"><span class="tag">Planned</span><h3>A session toolkit</h3><p>Facilitator guide, slides, quiz, attendance sheet, feedback form and report template, so a school or association can run a session.</p></div>
+    <div class="c"><span class="tag">Planned</span><h3>Local adaptation</h3><p>Examples and language adapted for each community, starting in Akwa Ibom State.</p></div>
+    <div class="c"><span class="tag">Planned</span><h3>Volunteer ambassadors</h3><p>Trained volunteers who deliver sessions and spread awareness.</p></div>
+    <div class="c"><span class="tag">Planned</span><h3>Shared open resources</h3><p>Checklists, scam-pattern guides and reusable tools for small businesses, through SafeSell's Shared Security &amp; Technology programme.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="partners">
+  <div class="intro"><span class="pill">Partnerships</span><p>We want to work with schools, associations and NGOs.</p></div>
+  <div class="g2">
+    <div class="c"><h3>Our policy</h3><p>We name a partner, or use its logo, only with that organisation's written permission. No partners are listed yet.</p></div>
+    <div class="c"><h3>Work with us</h3><p>Schools, youth groups, small business associations and technology companies are welcome.</p><a class="btn gold" href="index.html#join">Get involved</a></div>
+  </div>
+</section>
+</main>
+<footer><div>&copy; <span id="yr"></span> CyberAware Initiative. <a href="privacy.html">Privacy notice</a></div><a href="index.html">Back to the homepage</a></footer>
+</div>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body>
+</html>

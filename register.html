@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Register for a Cyber Trap session | CyberAware Initiative</title>
+<meta name="description" content="Register for a CyberAware Cyber Trap session. We only ask for what we need.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1b26;--card:#eaf0f5;--ink:#0d1b26;--mut:#44566a;--soft:#fff;--gold:#c9962f;--line:#c4d0db;--rd:#8c2f20;--ok:#1e5a2e;--okb:#dff1e3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a141d;--card:#14283a;--ink:#e9eff5;--mut:#a9bbcc;--soft:#1b3248;--line:#33506b;--rd:#ff9d8c;--ok:#6fd1a0;--okb:#17382e}}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(800px 420px at 85% 0,rgba(201,150,47,.2),transparent 60%),var(--bg);color:var(--ink);font:400 16px/1.55 Outfit,system-ui,sans-serif;padding:clamp(10px,3vw,40px)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.page{max-width:640px;margin:auto;background:var(--card);padding:clamp(16px,3.5vw,34px);border-radius:26px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.lg{display:flex;align-items:center;text-decoration:none;font-size:22px;font-weight:500}
+.lg img{height:64px;width:auto;max-width:200px;object-fit:contain}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#1b1304;border:0;border-radius:999px;padding:13px 24px;font:500 16px Outfit,sans-serif;cursor:pointer;text-decoration:none}
+.btn.out{background:none;color:var(--ink);border:1px solid var(--line);padding:9px 18px;font-size:14px}
+.btn:disabled{opacity:.6;cursor:wait}
+h1{font-weight:300;font-size:clamp(28px,4.6vw,40px);line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}
+.lead{color:var(--mut);margin-bottom:22px}
+.for{display:none;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:10px 16px;margin-bottom:18px;font-size:15px}
+form{display:grid;gap:16px}
+.f{display:grid;gap:6px}
+label,legend{font-size:15px;font-weight:500}
+.opt{font-weight:400;color:var(--mut);font-size:14px}
+input:not([type=checkbox]),select,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit}
+textarea{resize:vertical}
+.hint{font-size:13.5px;color:var(--mut)}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;color:var(--mut)}
+.ck input{margin-top:4px;accent-color:#c9962f;width:18px;height:18px;flex:none}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.msg{display:none;border-radius:14px;padding:12px 16px;font-size:15px}
+.msg.e{background:rgba(179,57,42,.12);color:var(--rd)}
+.msg.s{background:var(--okb);color:var(--ok)}
+.sm{display:block;margin-top:4px;color:var(--ink)}
+footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{text-decoration:none}
+</style>
+</head>
+<body>
+<div class="page">
+<nav aria-label="Main"><a class="lg" href="index.html" aria-label="CyberAware home"><img src="img/cyberlogo.png" alt="CyberAware" onerror="this.replaceWith(document.createTextNode('CyberAware'))"></a><a class="btn out" href="index.html">&larr; Home</a></nav>
+
+<main>
+<h1>Register for a session</h1>
+<p class="lead">Tell us who you are so we can send you the joining details. It takes about a minute.</p>
+<p class="for" id="for"></p>
+
+<form id="registrationForm" novalidate>
+  <div class="f"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required></div>
+  <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+  <div class="f"><label for="phone">Phone number <span class="opt">(optional, used for WhatsApp reminders)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+
+  <div class="f"><label for="who">I am a <span class="opt">(optional)</span></label>
+    <select id="who" name="who"><option value="">Prefer not to say</option><option>Student</option><option>Small business owner or online seller</option><option>Working professional</option><option>Community or youth leader</option><option>Other</option></select></div>
+  <div class="f"><label for="state">State or country <span class="opt">(optional)</span></label><input id="state" name="state" autocomplete="address-level1" placeholder="For example Akwa Ibom"><span class="hint">Optional questions only help us report anonymous totals, such as who and where we reach.</span></div>
+  <div class="f"><label for="message">Question or message <span class="opt">(optional)</span></label><textarea id="message" name="message" rows="3"></textarea></div>
+
+  <div class="f"><label for="ca">Quick check: what is <b id="cq"></b></label><input id="ca" name="captchaAnswer" inputmode="numeric" autocomplete="off" required></div>
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <label class="ck"><input type="checkbox" id="consent" required><span>I agree CyberAware may store these details to contact me about this session and to count participation. See the <a href="privacy.html">privacy notice</a>.</span></label>
+
+  <input type="hidden" name="formTimestamp" id="ts"><input type="hidden" name="confirmationID" id="cid"><input type="hidden" name="session" id="session"><input type="hidden" name="consent" value="yes">
+
+  <div class="msg e" id="err" role="alert"></div>
+  <button class="btn" id="sb" type="submit">Register</button>
+  <div class="msg s" id="ok" role="status"></div>
+</form>
+</main>
+
+<footer><span>&copy; <span id="yr"></span> CyberAware Initiative</span><a href="series.html">Cyber Trap Series</a></footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+$('#yr').textContent=new Date().getFullYear();
+const ENDPOINT='https://script.google.com/macros/s/AKfycbyyW4B8T2BkK_Ce3I4GPLDfVZogRvGf-wBiWd4320_DMKaf_979NUwKi7jgNeiX0Ot_/exec';
+const f=$('#registrationForm'),err=$('#err'),ok=$('#ok'),sb=$('#sb');
+let ans=0,t0=0;
+
+/* Session name comes from the link, for example register.html?session=Session%202 */
+const sess=(new URLSearchParams(location.search).get('session')||'').replace(/[<>"']/g,'').slice(0,80);
+$('#session').value=sess||'General';
+if(sess){$('#for').textContent='Registering for: '+sess;$('#for').style.display='block'}
+
+function newCheck(){const a=1+Math.floor(Math.random()*9),b=1+Math.floor(Math.random()*9);ans=a+b;$('#cq').textContent=a+' + '+b+' ?';$('#ca').value='';t0=Date.now();$('#ts').value=t0}
+newCheck();
+
+const show=(el,t)=>{err.style.display='none';ok.style.display='none';el.textContent=t;el.style.display='block'};
+
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!f.name.value.trim()||!f.email.validity.valid||!f.email.value.trim()){show(err,'Please enter your name and a valid email address.');return}
+  if(!$('#consent').checked){show(err,'Please tick the box to agree before registering.');return}
+  if(+$('#ca').value!==ans){show(err,'The quick check answer is not right. Please try again.');newCheck();return}
+  if($('#website').value){show(ok,'Thanks. You are registered.');return} /* hidden field filled: likely a bot */
+  if(Date.now()-t0<4000){show(err,'That was very quick. Please check your details and try again.');return}
+
+  const id='CA-'+Date.now().toString(36).toUpperCase();
+  $('#cid').value=id;sb.disabled=true;sb.textContent='Sending...';
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',body:new FormData(f)});
+    const txt=await r.text();
+    if(!txt.includes('Success'))throw new Error('no success');
+    f.reset();$('#session').value=sess||'General';newCheck();
+    ok.innerHTML='You are registered. Joining details will be sent to you.<span class="sm">Your confirmation ID: <b>'+id+'</b>. Keep it for reference.</span>';
+    ok.style.display='block';err.style.display='none';
+  }catch(x){show(err,'Something went wrong, and your registration may not have been saved. Please try again, or email us at cyberawareinitiativeofficial@gmail.com.')}
+  finally{sb.disabled=false;sb.textContent='Register'}
+});
+</script>
+</body>
+</html>
