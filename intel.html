@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SafeIntel: scam patterns and alerts | SafeSell Nigeria</title>
+<meta name="description" content="A plain-language library of scam patterns that target Nigerian sellers and phone users, with red flags and what to do, plus a private way to report a scam.">
+<meta property="og:title" content="SafeIntel: scam patterns and alerts">
+<meta property="og:description" content="Know the scam before it reaches you. Free, private and shared only as combined information.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Page-only styles */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;color:var(--mut);cursor:pointer;transition:.2s}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.srch{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 18px;min-height:52px;box-shadow:0 12px 32px -18px rgba(17,17,19,.18)}
+.srch input{border:0;outline:0;flex:1;font:inherit;font-size:16px;background:none;color:var(--ink);min-width:0}
+.pt summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:flex-start}
+.pt summary::-webkit-details-marker{display:none}
+.pt[open] .chev{transform:rotate(180deg)}
+.chev{transition:transform .3s;margin-left:auto;color:var(--mut);margin-top:4px}
+.flags li{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:var(--mut)}
+.fm .f{margin-bottom:18px}.fm .f>label,.fm legend{display:block;font-weight:500;margin-bottom:8px;padding:0}
+.fm select,.fm textarea,.fm input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.fm textarea{min-height:100px;resize:vertical}
+.fm fieldset{border:0;padding:0;margin:0 0 18px}
+.fm .o{display:flex;flex-wrap:wrap;gap:8px}.fm .o label{position:relative}
+.fm .o input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.fm .o span{display:block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14.5px}
+.fm .o input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fm .o input:focus-visible+span{outline:2px solid var(--or);outline-offset:2px}
+.fm .cs{display:flex;gap:10px;align-items:flex-start;font-weight:500}.fm .cs input{width:20px;height:20px;margin-top:3px;flex:none}
+.err{color:var(--rd);font-weight:500;min-height:1.4em}
+.red{background:var(--orl);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--gd);display:none;margin-top:8px}
+[hidden]{display:none!important}
+</style>
+<!-- Tailwind CSS (Play CDN). The config and shared styles below are the same in every page. -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = {
+  corePlugins: { preflight: false },
+  theme: {
+    extend: {
+      colors: {
+        ink: '#111113', mut: '#62656f', line: '#ebebee', soft: '#f5f5f4', paper: '#fafaf9',
+        or: { DEFAULT: '#f47c1c', light: '#ff9a45', soft: '#fff1e5', dark: '#b4520a' },
+        navy: '#1d3557', bad: { DEFAULT: '#a2321f', soft: '#fdecea' },
+      },
+      fontFamily: { sans: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'] },
+      boxShadow: {
+        card: '0 1px 0 rgba(17,17,19,.04),0 12px 32px -18px rgba(17,17,19,.18)',
+        lift: '0 2px 0 rgba(17,17,19,.04),0 30px 60px -30px rgba(17,17,19,.35)',
+        float: '0 24px 40px -22px rgba(17,17,19,.45)',
+        glow: '0 10px 24px -12px rgba(244,124,28,.85)',
+      },
+      keyframes: { marquee: { to: { transform: 'translateX(-50%)' } } },
+      animation: { marquee: 'marquee 38s linear infinite' },
+    },
+  },
+};
+</script>
+<style type="text/tailwindcss">
+/* Shared CyberAware styles (Framer-style look), written with Tailwind @apply. */
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: #fafaf9; --card: #fff; --ink: #111113; --mut: #62656f; --soft: #f5f5f4; --line: #ebebee;
+    --gold: #f47c1c; --goldl: #ff9a45; --gd: #b4520a; --pill: #111113; --pt: #fff; --rd: #b3392a;
+    --or: #f47c1c; --orl: #fff1e5; --ok: #1e6b3a; --okb: #e5f5eb; --no: #b3392a; --nob: #fbe9e6;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; border-width: 0; border-style: solid; border-color: #ebebee; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-paper font-sans text-base leading-relaxed text-ink; overflow-x: clip; }
+  a { color: inherit; }
+  :focus-visible { @apply rounded-md outline outline-2 outline-offset-[3px] outline-or; }
+  input[type=checkbox], input[type=radio] { accent-color: #f47c1c; }
+  table { @apply w-full border-collapse overflow-hidden rounded-2xl bg-white text-[15px] shadow-card; }
+  th, td { @apply border-b border-line px-4 py-3 text-left text-mut; }
+  th { @apply font-medium text-ink; }
+  [data-lucide] { width: 1.15em; height: 1.15em; stroke-width: 1.8; flex: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+}
+
+@layer components {
+  .skip { @apply absolute -left-[999px] top-2 z-[200] rounded-lg bg-white px-3.5 py-2 text-black; }
+  .skip:focus { @apply left-2; }
+  .page { @apply mx-auto max-w-[1200px] px-4 pb-6 sm:px-8; }
+
+  /* Buttons */
+  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent bg-ink px-5 py-3 text-[15px] font-medium text-white no-underline transition duration-300 hover:-translate-y-0.5 hover:shadow-lift disabled:cursor-not-allowed disabled:opacity-50; font-family: inherit; }
+  .btn.gold { @apply bg-or text-white shadow-glow hover:bg-or-light; }
+  .btn.out, .btn.l { @apply border-line bg-white text-ink hover:border-ink/20; }
+
+  /* Floating glass nav */
+  nav { @apply sticky top-3 z-50 my-3 flex items-center justify-between gap-3 rounded-full border border-black/5 bg-white/75 py-2 pl-5 pr-2 shadow-card backdrop-blur-xl; }
+  .lg { @apply flex items-center text-[19px] font-semibold tracking-tight no-underline; }
+  .lg img { @apply h-10 w-auto max-w-[160px] object-contain; }
+  nav > .btn { @apply !py-2.5; }
+  nav ul { @apply m-0 flex list-none gap-0.5 p-0; }
+  nav ul a { @apply block whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] text-mut no-underline transition hover:bg-soft hover:text-ink max-[1180px]:px-2 max-[1180px]:text-sm; }
+  nav ul .mi { @apply hidden; }
+  .mb { @apply ml-auto hidden cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink; font-family: inherit; }
+
+  /* Page heroes: big, tight, centred type */
+  .hero { @apply mx-auto max-w-[980px] px-2 pb-6 pt-14 text-center text-ink sm:pt-24; }
+  .hero h1 { @apply mx-auto mb-5 max-w-[16ch] font-semibold leading-[.98] tracking-[-0.045em]; font-size: clamp(40px, 7vw, 84px); text-wrap: balance; }
+  .hero p, .hero .lead { @apply mx-auto max-w-[56ch] text-mut; font-size: clamp(16px, 1.6vw, 19px); }
+  .hero .cta, .cta { @apply mt-7 flex flex-wrap justify-center gap-2.5; }
+  .hero .tag { @apply mb-5; }
+
+  /* Sections */
+  .sec { @apply grid grid-cols-1 gap-6 border-t border-line py-14 md:py-24 lg:grid-cols-[1fr_1.6fr] lg:gap-12; }
+  .intro { @apply flex flex-col items-start gap-4 lg:sticky lg:top-28 lg:self-start; }
+  .intro p { @apply font-medium leading-[1.12] tracking-[-0.03em]; font-size: clamp(24px, 3vw, 38px); text-wrap: balance; }
+  .pill { @apply inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-[13px] font-medium text-mut no-underline shadow-card; }
+  .pill::before { content: ""; @apply h-1.5 w-1.5 rounded-full bg-or; }
+  .tag { @apply inline-flex items-center gap-1.5 justify-self-start rounded-full bg-or-soft px-3 py-1 text-[12.5px] font-medium text-or-dark; }
+  .tag.ok, .tag.done { @apply bg-[#e5f5eb] text-[#1e6b3a]; }
+  .g2, .g3 { @apply grid grid-cols-1 gap-4; }
+  .g2 { @apply sm:grid-cols-2; }
+  .g3 { @apply md:grid-cols-3; }
+  .c { @apply grid content-start gap-2.5 rounded-[26px] border border-black/5 bg-white p-6 shadow-card transition duration-500 hover:-translate-y-1 hover:shadow-lift; }
+  .c h3 { @apply text-[21px] font-semibold tracking-tight; }
+  .c p, .c li { @apply text-[15px] text-mut; }
+  .c ul { @apply grid gap-1 pl-[18px]; }
+  .ic { @apply grid h-11 w-11 place-items-center rounded-2xl bg-soft text-ink; }
+  .ic [data-lucide], .ic svg { @apply h-5 w-5; }
+  .note { @apply mt-3 text-sm text-mut; }
+  .tw { @apply overflow-x-auto; }
+  footer { @apply mt-10 flex flex-wrap justify-between gap-4 border-t border-line pt-8 text-sm text-mut; }
+  footer a { @apply no-underline hover:text-ink; }
+  footer .l { @apply flex flex-wrap gap-4; }
+
+  /* Page widgets in the new look */
+  .facts { @apply border border-line bg-white text-ink shadow-card; }
+  .ck, .fm, .thx, details, .res, .sl li, .roles button, .tl li, .ms li, .box { @apply rounded-[22px] border border-black/5 bg-white shadow-card; }
+  .c p b { @apply text-or-dark; }
+  .c p.dd { @apply rounded-2xl bg-or-soft; }
+  .roles button:hover { @apply border-or bg-or-soft text-ink; }
+  .tl { @apply border-l-or; }
+  .tl li::before { @apply bg-or; }
+  .gg figure { @apply rounded-[26px] border border-dashed border-[#d6d6db] text-mut; background: linear-gradient(160deg, #f5f5f4, #ececea); }
+  .fl { @apply text-mut; background: radial-gradient(260px 180px at 80% 10%, #fff1e5, transparent 70%), #f5f5f4; }
+  .fl b { @apply text-or; }
+  .ck .bar i, #cb { @apply bg-or; }
+  .o label:has(input:checked), .modes label:has(input:checked) { @apply border-or bg-or-soft; }
+  #m { background: rgba(17, 17, 19, .45); backdrop-filter: blur(6px); }
+
+  /* No numbering: step lists and answer options get a mark instead of a number or letter */
+  .sl { counter-reset: none !important; }
+  .sl li::before, .opt::before { content: "" !important; background: #111113 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/15px no-repeat !important; }
+  .opt::before { background: #fff !important; border: 2px solid #d6d6db; width: 20px !important; height: 20px !important; }
+
+  /* Scroll reveal (added by the script at the end of the page) */
+  .rvjs .rv { opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1), filter .8s; }
+  .rvjs .rv.in { opacity: 1; transform: none; filter: none; }
+}
+
+@media (max-width: 1000px) {
+  nav ul { @apply hidden; }
+  .mb { @apply inline-flex; }
+  nav ul.o { @apply absolute left-0 right-0 top-[calc(100%+8px)] flex flex-col rounded-3xl border border-line bg-white p-3 shadow-lift; }
+  nav ul.o a { @apply px-4 py-3 text-[17px] text-ink; }
+  nav ul.o .mi { @apply block; }
+}
+@media (max-width: 520px) {
+  .hero .cta .btn { @apply w-full; }
+  nav { @apply pl-4; }
+}
+@media print {
+  nav { position: static; box-shadow: none; }
+  .rvjs .rv { opacity: 1 !important; transform: none !important; filter: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<nav aria-label="Main"><a class="lg" href="index.html" aria-label="CyberAware home"><img src="img/cyberlogo.png" alt="CyberAware" onerror="this.replaceWith(document.createTextNode('CyberAware'))"></a><a class="btn out" href="safesell.html#tech"><i data-lucide="arrow-left"></i>SafeSell</a></nav>
+
+<main id="main">
+<header class="hero"><span class="tag"><i data-lucide="radar"></i>Early version &middot; SafeSell tools</span>
+<h1>SafeIntel: know the scam before it reaches you.</h1>
+<p>A plain-language library of the scam patterns that target sellers and phone users in Nigeria: how each one works, the red flags, and what to do. Seen a scam? Report it privately so others can be warned.</p>
+<div class="cta"><a class="btn gold" href="#library"><i data-lucide="library"></i>Browse patterns</a><a class="btn out" href="#report"><i data-lucide="flag"></i>Report a scam</a><a class="btn out" href="check.html"><i data-lucide="search"></i>Check a message</a></div></header>
+
+<section class="sec" id="library">
+  <div class="intro"><span class="pill">Pattern library</span><p>Search by what happened, or filter by type. Open a pattern to see the red flags.</p>
+    <p class="note !text-sm !font-normal !tracking-normal">Written by CyberAware from common, well-known scam types. Patterns are updated as verified reports come in.</p></div>
+  <div>
+    <label class="srch"><i data-lucide="search" class="text-mut"></i><span class="sr-only">Search patterns</span><input id="q" type="search" placeholder="Try: refund, OTP, rider, loan, link" autocomplete="off"></label>
+    <div class="chips mt-4" id="cats" role="group" aria-label="Filter by type"></div>
+    <p class="mt-4 text-sm text-mut" id="cnt" aria-live="polite"></p>
+    <div class="mt-3 grid gap-3" id="list"></div>
+  </div>
+</section>
+
+<section class="sec" id="alerts">
+  <div class="intro"><span class="pill">Verified alerts</span><p>Current scams we have checked, shared as short warnings without names or numbers.</p></div>
+  <div>
+    <div id="al" class="grid gap-3"></div>
+    <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3" id="tot"></div>
+    <p class="note" id="vf"></p>
+  </div>
+</section>
+
+<section class="sec" id="report">
+  <div class="intro"><span class="pill">Report a scam</span><p>Tell us what happened. It takes two minutes and you stay anonymous.</p>
+    <ul class="m-0 grid list-none gap-2 p-0 text-[15px] text-mut">
+      <li class="flex items-start gap-2"><i data-lucide="eye-off" class="mt-1 text-or"></i>Phone numbers, account numbers and emails are removed from your text before it is sent.</li>
+      <li class="flex items-start gap-2"><i data-lucide="shield-check" class="mt-1 text-or"></i>We check reports before using them, and publish only combined totals and short warnings.</li>
+      <li class="flex items-start gap-2"><i data-lucide="phone-call" class="mt-1 text-or"></i>Lost money? Call your bank first. This form does not replace a report to your bank or the police.</li>
+    </ul></div>
+  <div>
+  <form class="fm c !gap-0" id="rf" name="safeintel-report" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="safeintel-report"><p hidden><label>Leave this empty <input name="bot-field"></label></p>
+    <div class="f"><label class="cs"><input type="checkbox" name="consent" value="Yes" required><span>I agree my answers can be used anonymously to warn others and improve SafeSell. I will not include anyone's full name.</span></label></div>
+    <div class="f"><label for="r1">What kind of scam was it?</label><select id="r1" name="scam_type" required><option value="">Choose</option></select></div>
+    <fieldset><legend>Where did it reach you?</legend><div class="o">
+      <label><input type="checkbox" name="channel" value="WhatsApp"><span>WhatsApp</span></label>
+      <label><input type="checkbox" name="channel" value="Instagram"><span>Instagram</span></label>
+      <label><input type="checkbox" name="channel" value="Facebook"><span>Facebook</span></label>
+      <label><input type="checkbox" name="channel" value="TikTok"><span>TikTok</span></label>
+      <label><input type="checkbox" name="channel" value="SMS"><span>SMS</span></label>
+      <label><input type="checkbox" name="channel" value="Phone call"><span>Phone call</span></label>
+      <label><input type="checkbox" name="channel" value="Email"><span>Email</span></label>
+      <label><input type="checkbox" name="channel" value="Website or app"><span>Website or app</span></label>
+      <label><input type="checkbox" name="channel" value="In person"><span>In person</span></label></div></fieldset>
+    <fieldset><legend>What did they ask for?</legend><div class="o">
+      <label><input type="checkbox" name="asked_for" value="Money or a refund"><span>Money or a refund</span></label>
+      <label><input type="checkbox" name="asked_for" value="Code, PIN or BVN"><span>Code, PIN or BVN</span></label>
+      <label><input type="checkbox" name="asked_for" value="Goods released"><span>Goods released</span></label>
+      <label><input type="checkbox" name="asked_for" value="Click a link or install an app"><span>Click a link or install an app</span></label>
+      <label><input type="checkbox" name="asked_for" value="Personal details"><span>Personal details</span></label>
+      <label><input type="checkbox" name="asked_for" value="Other"><span>Other</span></label></div></fieldset>
+    <fieldset><legend>Did you lose money?</legend><div class="o">
+      <label><input type="radio" name="lost_money" value="Yes"><span>Yes</span></label>
+      <label><input type="radio" name="lost_money" value="No, I caught it"><span>No, I caught it</span></label>
+      <label><input type="radio" name="lost_money" value="Prefer not to say"><span>Prefer not to say</span></label></div></fieldset>
+    <div class="f"><label for="r2">State <small class="font-normal text-mut">optional</small></label><select id="r2" name="state"><option value="">Choose</option><option>Akwa Ibom</option><option>Lagos</option><option>FCT Abuja</option><option>Rivers</option><option>Cross River</option><option>Other state</option><option>Outside Nigeria</option></select></div>
+    <div class="f"><label for="r3">What happened? <small class="font-normal text-mut">optional, 600 characters</small></label><textarea id="r3" name="story" maxlength="600" placeholder="For example: a buyer sent a fake transfer screenshot and said his rider was waiting."></textarea><p class="red" id="redn"></p></div>
+    <p class="err" id="rerr" role="alert"></p>
+    <button class="btn gold justify-self-start" type="submit"><i data-lucide="send"></i>Send report</button>
+  </form>
+  <div class="c" id="thx" hidden><span class="ic !bg-or-soft !text-or"><i data-lucide="check"></i></span><h3>Thank you</h3><p>Your report helps us warn other sellers. If you lost money, call your bank now on the number in its app or on your card.</p><a class="btn out justify-self-start" href="check.html#first-hour">What to do in the first hour <i data-lucide="arrow-right"></i></a></div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="intro"><span class="pill">How SafeIntel works</span><p>From one seller's bad experience to a warning that protects many.</p></div>
+  <div class="g2">
+    <div class="c"><span class="ic"><i data-lucide="flag"></i></span><h3>Sellers report</h3><p>Anonymous reports through this page and our seller sessions. Personal details are stripped out on the phone, before anything is sent.</p></div>
+    <div class="c"><span class="ic"><i data-lucide="search-check"></i></span><h3>We check</h3><p>Organisers review each report and match it to a known pattern, or add a new one when several sellers describe the same trick.</p></div>
+    <div class="c"><span class="ic"><i data-lucide="megaphone"></i></span><h3>Everyone is warned</h3><p>Short alerts go to this page and the seller community group. SafeCheck learns the new warning signs.</p></div>
+    <div class="c"><span class="ic"><i data-lucide="lock"></i></span><h3>Privacy first</h3><p>No names, numbers or screenshots of people are published. Totals are combined, and reports are deleted once they are summarised.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div>&copy; <span id="yr"></span> CyberAware Initiative. <a href="impact.html">Impact and evidence</a> &middot; <a href="privacy.html">Privacy notice</a></div><a href="safesell.html">SafeSell Nigeria</a></footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#yr').textContent=new Date().getFullYear();
+
+/* ===== PATTERN LIBRARY (edit here) =====
+   c: type, ch: channels, how: how it works, flags: red flags, todo: what to do, ex: optional SafeCheck example text */
+const CATS={pay:["Payments","banknote"],acc:["Accounts and codes","key-round"],imp:["Impersonation","user-x"],off:["Offers and loans","gift"],del:["Delivery","truck"],web:["Links, apps and sites","link"],info:["False information","newspaper"]};
+const P=[
+{n:"Fake payment alert",c:"pay",ch:["SMS","WhatsApp","Instagram"],how:"A buyer sends a screenshot or a forwarded SMS that looks like a bank credit alert, then rushes you to release the goods.",flags:["The alert came from the buyer, not your bank app","Pressure: \"my rider is waiting\"","Odd spacing, fonts or a balance that does not match yours"],todo:"Release goods only after the money shows in your own bank app or statement.",ex:"Credit Alert! Amt: NGN85,000.00 Desc: payment for 2 bags. I have sent it, please release the goods now my rider is waiting."},
+{n:"Wrong transfer refund",c:"pay",ch:["Call","SMS","WhatsApp"],how:"Someone says they sent money to you by mistake and begs you to send it back, often after a fake alert. The first payment never arrived or gets reversed.",flags:["You did not expect any payment","Emotional story and urgency","They give a different account for the refund"],todo:"Check your bank app. If money did arrive, tell your bank and let them reverse it. Never refund on a stranger's word.",ex:"Good evening, I mistakenly sent 20,000 to your account. Please refund the money urgently, it's my school fees."},
+{n:"Overpayment trick",c:"pay",ch:["WhatsApp","Instagram"],how:"A buyer pays more than the price and asks you to return the difference. The original payment later fails.",flags:["Paying more than asked","Asking you to send money back quickly"],todo:"Do not return any money until the full payment is settled in your account."},
+{n:"Fake customer asking for your code",c:"acc",ch:["WhatsApp","Call","SMS"],how:"A 'customer' or 'support agent' asks for the code you just received, saying it is needed to pay you or verify your business. The code actually unlocks your account.",flags:["Any request for an OTP, PIN or verification code","\"I sent my code to your number by mistake\""],todo:"Never share codes. Turn on two-step verification in WhatsApp and add a recovery email.",ex:"Hi, I sent my verification code to your number by mistake. Please forward it to me quickly."},
+{n:"Bank 'account blocked' message",c:"acc",ch:["SMS","Call","Email"],how:"A message says your account or BVN will be blocked unless you verify through a link or share your details.",flags:["Threat of blocking today","Link that is not your bank's official address","Asks for BVN, PIN or OTP"],todo:"Do not click. Open your bank's official app or call the number on your card.",ex:"URGENT: your account will be blocked today. Verify here: secure-acct-verify.co/login and send your BVN and OTP."},
+{n:"Cloned business page",c:"imp",ch:["Instagram","Facebook","WhatsApp"],how:"Scammers copy your name, photos and posts, then take payments from your customers.",flags:["A page with your photos but a slightly different name","Customers mention payments you never received"],todo:"Report the page as impersonation, pin your official page names and payment account, and warn customers."},
+{n:"Friend or boss on a new number",c:"imp",ch:["WhatsApp","Facebook"],how:"A message from a 'friend' or 'boss' says they are stuck and need money or gift cards quickly.",flags:["New number or hacked account","Cannot talk on the phone","Urgent money or gift card request"],todo:"Call the person on the number you already have before sending anything."},
+{n:"Fake bank or agency official",c:"imp",ch:["Call","SMS","WhatsApp"],how:"A caller claims to be from your bank, a regulator or a fraud unit and needs your details to 'protect' your account.",flags:["They called you","They know some of your details","They ask for codes or to move money to a 'safe' account"],todo:"Hang up. Call your bank yourself on the official number."},
+{n:"Fake empowerment grant or prize",c:"off",ch:["WhatsApp","Facebook","SMS"],how:"A post or message says you qualify for money or a prize, but you must pay a fee or share card details first.",flags:["Pay a 'processing' or 'registration' fee","Asks for BVN or card details","Shared widely with no official website"],todo:"Real programmes never charge to pay you. Check the official website, not the link in the post.",ex:"Congratulations! You have been selected for an empowerment grant of N250,000. Pay processing fee of N5,000 to claim your grant today."},
+{n:"Instant loan app trap",c:"off",ch:["App","Website"],how:"An app offers quick cash, then demands access to your contacts and photos and harasses people you know if you are late.",flags:["Asks to read contacts, photos or messages","Very short repayment time and high charges","Threats to shame you"],todo:"Use only lenders you can verify. Refuse contact access, and report threats."},
+{n:"Fake rider or delivery fee",c:"del",ch:["Call","WhatsApp"],how:"A 'rider' or 'logistics agent' asks you or your customer to pay a clearing or delivery fee to an unknown number.",flags:["Fee to a personal account","New number, moving the chat elsewhere"],todo:"Use delivery partners you trust and never pay fees to unknown numbers."},
+{n:"Lookalike website or shop",c:"web",ch:["Website","Instagram"],how:"A site copies a known brand or bank, or sells goods far below market price, and asks for transfer-only payment.",flags:["Strange address like brand-deals.top","Prices that are too good","Transfer only, no safer payment option"],todo:"Type the address yourself, compare prices, and remember HTTPS only means the connection is encrypted, not that the seller is honest."},
+{n:"Fake app or file download",c:"web",ch:["WhatsApp","SMS","Website"],how:"A message asks you to install an app or open a file to see a 'receipt', 'invoice' or 'video'. It steals data or takes control of your phone.",flags:["APK file or app from outside the official store","Unexpected attachment"],todo:"Install apps only from the official store. If you already installed it, delete it, change passwords from another device, and call your bank."},
+{n:"Urgent forwarded warning",c:"info",ch:["WhatsApp","Facebook"],how:"A dramatic message tells you to forward it to everyone, often with a link. Some are false rumours, others lead to scam pages.",flags:["\"Forward to everyone\"","No source, or a source you cannot find","A link to 'register' or 'check'"],todo:"Check an official website or trusted news source before you share."}
+];
+/* ===== VERIFIED ALERTS AND TOTALS (add only checked, real information) ===== */
+const ALERTS=[]; /* e.g. {date:"2027-01-15",title:"...",text:"...",pattern:"Fake payment alert"} */
+const TOTALS={reports:null,checked:null,patterns:P.length,verifiedOn:""};
+
+let cat='all';
+$('#cats').innerHTML=[['all','All types','layers']].concat(Object.entries(CATS).map(([k,v])=>[k,v[0],v[1]])).map(([k,l,i])=>`<button class="chip inline-flex items-center gap-1.5" type="button" data-c="${k}" aria-pressed="${k==='all'}"><i data-lucide="${i}"></i>${esc(l)}</button>`).join('');
+$('#cats').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#cats .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+$('#q').oninput=draw;
+function card(p,i){
+ return `<details class="pt c !gap-0 !p-5" id="p${i}"><summary><span class="ic flex-none"><i data-lucide="${CATS[p.c][1]}"></i></span><span class="min-w-0"><b class="block text-[18px] font-semibold tracking-tight">${esc(p.n)}</b><span class="text-sm text-mut">${esc(CATS[p.c][0])} &middot; ${p.ch.map(esc).join(', ')}</span></span><i data-lucide="chevron-down" class="chev"></i></summary>
+ <div class="mt-4 grid gap-3 pl-0 sm:pl-[58px]"><p class="text-[15px] text-mut">${esc(p.how)}</p>
+ <div><b class="mb-1.5 block text-[13px] font-semibold text-or-dark">Red flags</b><ul class="flags m-0 grid list-none gap-1.5 p-0">${p.flags.map(f=>`<li><i data-lucide="triangle-alert" class="mt-[3px] text-or"></i>${esc(f)}</li>`).join('')}</ul></div>
+ <p class="rounded-2xl bg-or-soft px-4 py-3 text-[15px] text-ink"><b class="block text-[13px] font-semibold text-or-dark">What to do</b>${esc(p.todo)}</p>
+ ${p.ex?`<a class="inline-flex items-center gap-2 text-[15px] font-medium" href="check.html#check" data-ex="${i}"><i data-lucide="search"></i>Try this example in SafeCheck</a>`:''}</div></details>`;
+}
+function draw(){
+ const q=$('#q').value.trim().toLowerCase();
+ const res=P.map((p,i)=>[p,i]).filter(([p])=>(cat==='all'||p.c===cat)&&(!q||[p.n,p.how,p.todo,...p.flags,...p.ch,CATS[p.c][0]].join(' ').toLowerCase().includes(q)));
+ $('#cnt').textContent=res.length===P.length?`${P.length} patterns`:`${res.length} of ${P.length} patterns`;
+ $('#list').innerHTML=res.length?res.map(([p,i])=>card(p,i)).join(''):`<div class="c"><h3>No pattern matches that yet</h3><p>Try another word, or <a href="#report">report what happened</a> so we can add it.</p></div>`;
+ if(window.lucide)lucide.createIcons();
+}
+draw();
+/* Send an example to SafeCheck through this browser only */
+$('#list').addEventListener('click',e=>{const a=e.target.closest('[data-ex]');if(!a)return;try{sessionStorage.setItem('safecheck-example',P[a.dataset.ex].ex)}catch(x){}});
+
+/* Alerts and totals */
+$('#al').innerHTML=ALERTS.length?ALERTS.map(a=>`<div class="c"><span class="tag"><i data-lucide="bell-ring"></i>${esc(a.date)}</span><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p>${a.pattern?`<p class="text-sm">Pattern: ${esc(a.pattern)}</p>`:''}</div>`).join(''):`<div class="c"><span class="ic"><i data-lucide="bell-off"></i></span><h3>No verified alerts yet</h3><p>Alerts appear here once reports have been checked. Join the seller community group to hear them first.</p><a class="btn out justify-self-start" target="_blank" rel="noopener" href="https://chat.whatsapp.com/DvLdWaUKiFF3x1mwnqbDOj?mode=ems_copy_t"><i data-lucide="message-circle"></i>Join the scam alert group</a></div>`;
+const T=[['reports','Reports received'],['checked','Reports checked'],['patterns','Patterns in the library']];
+$('#tot').innerHTML=T.map(([k,l])=>`<div class="c !p-5"><b class="text-[32px] font-semibold leading-none tracking-[-0.04em] ${TOTALS[k]==null?'text-mut':''}">${TOTALS[k]==null?'&mdash;':esc(TOTALS[k])}</b><span class="text-sm text-mut">${l}${TOTALS[k]==null?' (not yet published)':''}</span></div>`).join('');
+$('#vf').textContent=TOTALS.verifiedOn?'Totals last checked: '+TOTALS.verifiedOn:'We publish report totals only after checking them. No estimates.';
+
+/* Report form */
+/* Netlify reads the form fields from the static HTML above, so channels are written there */
+$('#r1').insertAdjacentHTML('beforeend',P.map(p=>`<option>${esc(p.n)}</option>`).join('')+'<option>Something else</option>');
+/* Remove phone numbers, long account numbers and emails before sending */
+const scrub=t=>t.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'[email removed]').replace(/(\+?234|0)[\s-]?[789][01]\d[\s-]?\d{3}[\s-]?\d{4}/g,'[number removed]').replace(/\b\d{10,}\b/g,'[number removed]');
+$('#r3').addEventListener('input',()=>{const t=$('#r3').value,s=scrub(t);const r=$('#redn');if(s!==t){r.style.display='block';r.textContent='Numbers or emails in your text will be removed before sending.'}else r.style.display='none'});
+const rf=$('#rf');
+rf.addEventListener('submit',async e=>{e.preventDefault();const b=rf.querySelector('button[type=submit]');b.disabled=true;$('#rerr').textContent='';
+ const fd=new FormData(rf);fd.set('story',scrub(String(fd.get('story')||'')));
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()});
+  if(!r.ok)throw 0;rf.hidden=true;$('#thx').hidden=false;$('#thx').scrollIntoView({block:'center'})}
+ catch(x){$('#rerr').textContent='Could not send. Check your connection and try again.';b.disabled=false}});
+</script>
+<!-- Lucide icons and scroll reveal (same in every page) -->
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+(() => {
+  if (window.lucide) lucide.createIcons();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const els = [...document.querySelectorAll('main > section, main > header, .hero, .c, .rv')];
+  document.documentElement.classList.add('rvjs');
+  els.forEach(e => {
+    e.classList.add('rv');
+    if (e.classList.contains('c')) e.style.transitionDelay = ([...e.parentNode.children].indexOf(e) % 4) * 70 + 'ms';
+  });
+  const io = new IntersectionObserver(list => list.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(e => io.observe(e));
+})();
+</script>
+</body>
+</html>

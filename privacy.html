@@ -5,17 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Privacy notice | CyberAware Initiative</title>
 <meta name="description" content="How CyberAware Initiative collects, uses and protects your personal information.">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d1b26;--card:#eaf0f5;--ink:#0d1b26;--mut:#44566a;--soft:#fff;--gold:#c9962f;--line:#d5dee6;--pill:#0d1b26;--pt:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a141d;--card:#14283a;--ink:#e9eff5;--mut:#a9bbcc;--soft:#1b3248;--line:#243a4e;--pill:#e3b95a;--pt:#1b1304}}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:radial-gradient(800px 420px at 85% 0,rgba(201,150,47,.2),transparent 60%),var(--bg);color:var(--ink);font:400 16px/1.6 Outfit,system-ui,sans-serif;padding:clamp(10px,3vw,40px)}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.page{max-width:820px;margin:auto;background:var(--card);padding:clamp(18px,3.5vw,40px);border-radius:26px}
-.btn{display:inline-flex;background:var(--pill);color:var(--pt);border-radius:999px;padding:10px 20px;font-weight:500;font-size:15px;text-decoration:none;margin-bottom:24px}
+/* Page-only styles. Shared styles are in the Tailwind block at the end of the head. */
 h1{font-weight:300;font-size:clamp(30px,4.6vw,46px);line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}
 .up{color:var(--mut);font-size:14px;margin-bottom:24px}
 .sum{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:18px 22px;margin-bottom:8px}
@@ -23,11 +15,145 @@ h2{font-weight:500;font-size:22px;margin:30px 0 8px}
 p,li{color:var(--mut);font-size:16px;max-width:70ch}
 p+p{margin-top:10px}
 ul{padding-left:20px;display:grid;gap:6px}
-table{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mut)}
-th{color:var(--ink);font-weight:500}
-.tw{overflow-x:auto}
-footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+</style>
+<!-- Tailwind CSS (Play CDN). The config and shared styles below are the same in every page. -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = {
+  corePlugins: { preflight: false },
+  theme: {
+    extend: {
+      colors: {
+        ink: '#111113', mut: '#62656f', line: '#ebebee', soft: '#f5f5f4', paper: '#fafaf9',
+        or: { DEFAULT: '#f47c1c', light: '#ff9a45', soft: '#fff1e5', dark: '#b4520a' },
+        navy: '#1d3557', bad: { DEFAULT: '#a2321f', soft: '#fdecea' },
+      },
+      fontFamily: { sans: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'] },
+      boxShadow: {
+        card: '0 1px 0 rgba(17,17,19,.04),0 12px 32px -18px rgba(17,17,19,.18)',
+        lift: '0 2px 0 rgba(17,17,19,.04),0 30px 60px -30px rgba(17,17,19,.35)',
+        float: '0 24px 40px -22px rgba(17,17,19,.45)',
+        glow: '0 10px 24px -12px rgba(244,124,28,.85)',
+      },
+      keyframes: { marquee: { to: { transform: 'translateX(-50%)' } } },
+      animation: { marquee: 'marquee 38s linear infinite' },
+    },
+  },
+};
+</script>
+<style type="text/tailwindcss">
+/* Shared CyberAware styles (Framer-style look), written with Tailwind @apply. */
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: #fafaf9; --card: #fff; --ink: #111113; --mut: #62656f; --soft: #f5f5f4; --line: #ebebee;
+    --gold: #f47c1c; --goldl: #ff9a45; --gd: #b4520a; --pill: #111113; --pt: #fff; --rd: #b3392a;
+    --or: #f47c1c; --orl: #fff1e5; --ok: #1e6b3a; --okb: #e5f5eb; --no: #b3392a; --nob: #fbe9e6;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; border-width: 0; border-style: solid; border-color: #ebebee; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-paper font-sans text-base leading-relaxed text-ink; overflow-x: clip; }
+  a { color: inherit; }
+  :focus-visible { @apply rounded-md outline outline-2 outline-offset-[3px] outline-or; }
+  input[type=checkbox], input[type=radio] { accent-color: #f47c1c; }
+  table { @apply w-full border-collapse overflow-hidden rounded-2xl bg-white text-[15px] shadow-card; }
+  th, td { @apply border-b border-line px-4 py-3 text-left text-mut; }
+  th { @apply font-medium text-ink; }
+  [data-lucide] { width: 1.15em; height: 1.15em; stroke-width: 1.8; flex: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+}
+
+@layer components {
+  .skip { @apply absolute -left-[999px] top-2 z-[200] rounded-lg bg-white px-3.5 py-2 text-black; }
+  .skip:focus { @apply left-2; }
+  .page { @apply mx-auto max-w-[1200px] px-4 pb-6 sm:px-8; }
+
+  /* Buttons */
+  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent bg-ink px-5 py-3 text-[15px] font-medium text-white no-underline transition duration-300 hover:-translate-y-0.5 hover:shadow-lift disabled:cursor-not-allowed disabled:opacity-50; font-family: inherit; }
+  .btn.gold { @apply bg-or text-white shadow-glow hover:bg-or-light; }
+  .btn.out, .btn.l { @apply border-line bg-white text-ink hover:border-ink/20; }
+
+  /* Floating glass nav */
+  nav { @apply sticky top-3 z-50 my-3 flex items-center justify-between gap-3 rounded-full border border-black/5 bg-white/75 py-2 pl-5 pr-2 shadow-card backdrop-blur-xl; }
+  .lg { @apply flex items-center text-[19px] font-semibold tracking-tight no-underline; }
+  .lg img { @apply h-10 w-auto max-w-[160px] object-contain; }
+  nav > .btn { @apply !py-2.5; }
+  nav ul { @apply m-0 flex list-none gap-0.5 p-0; }
+  nav ul a { @apply block whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] text-mut no-underline transition hover:bg-soft hover:text-ink max-[1180px]:px-2 max-[1180px]:text-sm; }
+  nav ul .mi { @apply hidden; }
+  .mb { @apply ml-auto hidden cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink; font-family: inherit; }
+
+  /* Page heroes: big, tight, centred type */
+  .hero { @apply mx-auto max-w-[980px] px-2 pb-6 pt-14 text-center text-ink sm:pt-24; }
+  .hero h1 { @apply mx-auto mb-5 max-w-[16ch] font-semibold leading-[.98] tracking-[-0.045em]; font-size: clamp(40px, 7vw, 84px); text-wrap: balance; }
+  .hero p, .hero .lead { @apply mx-auto max-w-[56ch] text-mut; font-size: clamp(16px, 1.6vw, 19px); }
+  .hero .cta, .cta { @apply mt-7 flex flex-wrap justify-center gap-2.5; }
+  .hero .tag { @apply mb-5; }
+
+  /* Sections */
+  .sec { @apply grid grid-cols-1 gap-6 border-t border-line py-14 md:py-24 lg:grid-cols-[1fr_1.6fr] lg:gap-12; }
+  .intro { @apply flex flex-col items-start gap-4 lg:sticky lg:top-28 lg:self-start; }
+  .intro p { @apply font-medium leading-[1.12] tracking-[-0.03em]; font-size: clamp(24px, 3vw, 38px); text-wrap: balance; }
+  .pill { @apply inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-[13px] font-medium text-mut no-underline shadow-card; }
+  .pill::before { content: ""; @apply h-1.5 w-1.5 rounded-full bg-or; }
+  .tag { @apply inline-flex items-center gap-1.5 justify-self-start rounded-full bg-or-soft px-3 py-1 text-[12.5px] font-medium text-or-dark; }
+  .tag.ok, .tag.done { @apply bg-[#e5f5eb] text-[#1e6b3a]; }
+  .g2, .g3 { @apply grid grid-cols-1 gap-4; }
+  .g2 { @apply sm:grid-cols-2; }
+  .g3 { @apply md:grid-cols-3; }
+  .c { @apply grid content-start gap-2.5 rounded-[26px] border border-black/5 bg-white p-6 shadow-card transition duration-500 hover:-translate-y-1 hover:shadow-lift; }
+  .c h3 { @apply text-[21px] font-semibold tracking-tight; }
+  .c p, .c li { @apply text-[15px] text-mut; }
+  .c ul { @apply grid gap-1 pl-[18px]; }
+  .ic { @apply grid h-11 w-11 place-items-center rounded-2xl bg-soft text-ink; }
+  .ic [data-lucide], .ic svg { @apply h-5 w-5; }
+  .note { @apply mt-3 text-sm text-mut; }
+  .tw { @apply overflow-x-auto; }
+  footer { @apply mt-10 flex flex-wrap justify-between gap-4 border-t border-line pt-8 text-sm text-mut; }
+  footer a { @apply no-underline hover:text-ink; }
+  footer .l { @apply flex flex-wrap gap-4; }
+
+  /* Page widgets in the new look */
+  .facts { @apply border border-line bg-white text-ink shadow-card; }
+  .ck, .fm, .thx, details, .res, .sl li, .roles button, .tl li, .ms li, .box { @apply rounded-[22px] border border-black/5 bg-white shadow-card; }
+  .c p b { @apply text-or-dark; }
+  .c p.dd { @apply rounded-2xl bg-or-soft; }
+  .roles button:hover { @apply border-or bg-or-soft text-ink; }
+  .tl { @apply border-l-or; }
+  .tl li::before { @apply bg-or; }
+  .gg figure { @apply rounded-[26px] border border-dashed border-[#d6d6db] text-mut; background: linear-gradient(160deg, #f5f5f4, #ececea); }
+  .fl { @apply text-mut; background: radial-gradient(260px 180px at 80% 10%, #fff1e5, transparent 70%), #f5f5f4; }
+  .fl b { @apply text-or; }
+  .ck .bar i, #cb { @apply bg-or; }
+  .o label:has(input:checked), .modes label:has(input:checked) { @apply border-or bg-or-soft; }
+  #m { background: rgba(17, 17, 19, .45); backdrop-filter: blur(6px); }
+
+  /* No numbering: step lists and answer options get a mark instead of a number or letter */
+  .sl { counter-reset: none !important; }
+  .sl li::before, .opt::before { content: "" !important; background: #111113 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/15px no-repeat !important; }
+  .opt::before { background: #fff !important; border: 2px solid #d6d6db; width: 20px !important; height: 20px !important; }
+
+  /* Scroll reveal (added by the script at the end of the page) */
+  .rvjs .rv { opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1), filter .8s; }
+  .rvjs .rv.in { opacity: 1; transform: none; filter: none; }
+}
+
+@media (max-width: 1000px) {
+  nav ul { @apply hidden; }
+  .mb { @apply inline-flex; }
+  nav ul.o { @apply absolute left-0 right-0 top-[calc(100%+8px)] flex flex-col rounded-3xl border border-line bg-white p-3 shadow-lift; }
+  nav ul.o a { @apply px-4 py-3 text-[17px] text-ink; }
+  nav ul.o .mi { @apply block; }
+}
+@media (max-width: 520px) {
+  .hero .cta .btn { @apply w-full; }
+  nav { @apply pl-4; }
+}
+@media print {
+  nav { position: static; box-shadow: none; }
+  .rvjs .rv { opacity: 1 !important; transform: none !important; filter: none !important; }
+}
 </style>
 </head>
 <body>
@@ -76,5 +202,23 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-si
 <footer>&copy; <span id="yr"></span> CyberAware Initiative</footer>
 </div>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+<!-- Lucide icons and scroll reveal (same in every page) -->
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+(() => {
+  if (window.lucide) lucide.createIcons();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const els = [...document.querySelectorAll('main > section, main > header, .hero, .c, .rv')];
+  document.documentElement.classList.add('rvjs');
+  els.forEach(e => {
+    e.classList.add('rv');
+    if (e.classList.contains('c')) e.style.transitionDelay = ([...e.parentNode.children].indexOf(e) % 4) * 70 + 'ms';
+  });
+  const io = new IntersectionObserver(list => list.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(e => io.observe(e));
+})();
+</script>
 </body>
 </html>

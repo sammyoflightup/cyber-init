@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seller security self-check | SafeSell Nigeria</title>
+<meta name="description" content="A 2-minute private self-check for small online sellers. See your security habits and what to improve.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Page-only styles. Shared styles are in the Tailwind block at the end of the head. */
+h1{font-weight:300;font-size:clamp(28px,4.6vw,40px);line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}
+fieldset{border:1px solid var(--line);background:var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:12px}
+legend{font-weight:500;padding:0 6px}
+.o{display:flex;gap:10px;margin-top:8px}
+.o label{flex:1;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;background:var(--card)}
+.o label:has(input:checked){border-color:var(--gold);background:rgba(201,150,47,.18)}
+.o input{position:absolute;opacity:0}
+.o label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.res{display:none;background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:16px}
+.score{font-size:clamp(52px,10vw,76px);font-weight:300;color:var(--gd);line-height:1}
+.chg{margin-top:8px;color:var(--mut)}
+.res h2{font-weight:500;font-size:20px;margin:18px 0 8px}
+.res ul{padding-left:20px;display:grid;gap:8px;color:var(--mut);font-size:15.5px}
+</style>
+<!-- Tailwind CSS (Play CDN). The config and shared styles below are the same in every page. -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = {
+  corePlugins: { preflight: false },
+  theme: {
+    extend: {
+      colors: {
+        ink: '#111113', mut: '#62656f', line: '#ebebee', soft: '#f5f5f4', paper: '#fafaf9',
+        or: { DEFAULT: '#f47c1c', light: '#ff9a45', soft: '#fff1e5', dark: '#b4520a' },
+        navy: '#1d3557', bad: { DEFAULT: '#a2321f', soft: '#fdecea' },
+      },
+      fontFamily: { sans: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'] },
+      boxShadow: {
+        card: '0 1px 0 rgba(17,17,19,.04),0 12px 32px -18px rgba(17,17,19,.18)',
+        lift: '0 2px 0 rgba(17,17,19,.04),0 30px 60px -30px rgba(17,17,19,.35)',
+        float: '0 24px 40px -22px rgba(17,17,19,.45)',
+        glow: '0 10px 24px -12px rgba(244,124,28,.85)',
+      },
+      keyframes: { marquee: { to: { transform: 'translateX(-50%)' } } },
+      animation: { marquee: 'marquee 38s linear infinite' },
+    },
+  },
+};
+</script>
+<style type="text/tailwindcss">
+/* Shared CyberAware styles (Framer-style look), written with Tailwind @apply. */
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: #fafaf9; --card: #fff; --ink: #111113; --mut: #62656f; --soft: #f5f5f4; --line: #ebebee;
+    --gold: #f47c1c; --goldl: #ff9a45; --gd: #b4520a; --pill: #111113; --pt: #fff; --rd: #b3392a;
+    --or: #f47c1c; --orl: #fff1e5; --ok: #1e6b3a; --okb: #e5f5eb; --no: #b3392a; --nob: #fbe9e6;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; border-width: 0; border-style: solid; border-color: #ebebee; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-paper font-sans text-base leading-relaxed text-ink; overflow-x: clip; }
+  a { color: inherit; }
+  :focus-visible { @apply rounded-md outline outline-2 outline-offset-[3px] outline-or; }
+  input[type=checkbox], input[type=radio] { accent-color: #f47c1c; }
+  table { @apply w-full border-collapse overflow-hidden rounded-2xl bg-white text-[15px] shadow-card; }
+  th, td { @apply border-b border-line px-4 py-3 text-left text-mut; }
+  th { @apply font-medium text-ink; }
+  [data-lucide] { width: 1.15em; height: 1.15em; stroke-width: 1.8; flex: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+}
+
+@layer components {
+  .skip { @apply absolute -left-[999px] top-2 z-[200] rounded-lg bg-white px-3.5 py-2 text-black; }
+  .skip:focus { @apply left-2; }
+  .page { @apply mx-auto max-w-[1200px] px-4 pb-6 sm:px-8; }
+
+  /* Buttons */
+  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent bg-ink px-5 py-3 text-[15px] font-medium text-white no-underline transition duration-300 hover:-translate-y-0.5 hover:shadow-lift disabled:cursor-not-allowed disabled:opacity-50; font-family: inherit; }
+  .btn.gold { @apply bg-or text-white shadow-glow hover:bg-or-light; }
+  .btn.out, .btn.l { @apply border-line bg-white text-ink hover:border-ink/20; }
+
+  /* Floating glass nav */
+  nav { @apply sticky top-3 z-50 my-3 flex items-center justify-between gap-3 rounded-full border border-black/5 bg-white/75 py-2 pl-5 pr-2 shadow-card backdrop-blur-xl; }
+  .lg { @apply flex items-center text-[19px] font-semibold tracking-tight no-underline; }
+  .lg img { @apply h-10 w-auto max-w-[160px] object-contain; }
+  nav > .btn { @apply !py-2.5; }
+  nav ul { @apply m-0 flex list-none gap-0.5 p-0; }
+  nav ul a { @apply block whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] text-mut no-underline transition hover:bg-soft hover:text-ink max-[1180px]:px-2 max-[1180px]:text-sm; }
+  nav ul .mi { @apply hidden; }
+  .mb { @apply ml-auto hidden cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink; font-family: inherit; }
+
+  /* Page heroes: big, tight, centred type */
+  .hero { @apply mx-auto max-w-[980px] px-2 pb-6 pt-14 text-center text-ink sm:pt-24; }
+  .hero h1 { @apply mx-auto mb-5 max-w-[16ch] font-semibold leading-[.98] tracking-[-0.045em]; font-size: clamp(40px, 7vw, 84px); text-wrap: balance; }
+  .hero p, .hero .lead { @apply mx-auto max-w-[56ch] text-mut; font-size: clamp(16px, 1.6vw, 19px); }
+  .hero .cta, .cta { @apply mt-7 flex flex-wrap justify-center gap-2.5; }
+  .hero .tag { @apply mb-5; }
+
+  /* Sections */
+  .sec { @apply grid grid-cols-1 gap-6 border-t border-line py-14 md:py-24 lg:grid-cols-[1fr_1.6fr] lg:gap-12; }
+  .intro { @apply flex flex-col items-start gap-4 lg:sticky lg:top-28 lg:self-start; }
+  .intro p { @apply font-medium leading-[1.12] tracking-[-0.03em]; font-size: clamp(24px, 3vw, 38px); text-wrap: balance; }
+  .pill { @apply inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-[13px] font-medium text-mut no-underline shadow-card; }
+  .pill::before { content: ""; @apply h-1.5 w-1.5 rounded-full bg-or; }
+  .tag { @apply inline-flex items-center gap-1.5 justify-self-start rounded-full bg-or-soft px-3 py-1 text-[12.5px] font-medium text-or-dark; }
+  .tag.ok, .tag.done { @apply bg-[#e5f5eb] text-[#1e6b3a]; }
+  .g2, .g3 { @apply grid grid-cols-1 gap-4; }
+  .g2 { @apply sm:grid-cols-2; }
+  .g3 { @apply md:grid-cols-3; }
+  .c { @apply grid content-start gap-2.5 rounded-[26px] border border-black/5 bg-white p-6 shadow-card transition duration-500 hover:-translate-y-1 hover:shadow-lift; }
+  .c h3 { @apply text-[21px] font-semibold tracking-tight; }
+  .c p, .c li { @apply text-[15px] text-mut; }
+  .c ul { @apply grid gap-1 pl-[18px]; }
+  .ic { @apply grid h-11 w-11 place-items-center rounded-2xl bg-soft text-ink; }
+  .ic [data-lucide], .ic svg { @apply h-5 w-5; }
+  .note { @apply mt-3 text-sm text-mut; }
+  .tw { @apply overflow-x-auto; }
+  footer { @apply mt-10 flex flex-wrap justify-between gap-4 border-t border-line pt-8 text-sm text-mut; }
+  footer a { @apply no-underline hover:text-ink; }
+  footer .l { @apply flex flex-wrap gap-4; }
+
+  /* Page widgets in the new look */
+  .facts { @apply border border-line bg-white text-ink shadow-card; }
+  .ck, .fm, .thx, details, .res, .sl li, .roles button, .tl li, .ms li, .box { @apply rounded-[22px] border border-black/5 bg-white shadow-card; }
+  .c p b { @apply text-or-dark; }
+  .c p.dd { @apply rounded-2xl bg-or-soft; }
+  .roles button:hover { @apply border-or bg-or-soft text-ink; }
+  .tl { @apply border-l-or; }
+  .tl li::before { @apply bg-or; }
+  .gg figure { @apply rounded-[26px] border border-dashed border-[#d6d6db] text-mut; background: linear-gradient(160deg, #f5f5f4, #ececea); }
+  .fl { @apply text-mut; background: radial-gradient(260px 180px at 80% 10%, #fff1e5, transparent 70%), #f5f5f4; }
+  .fl b { @apply text-or; }
+  .ck .bar i, #cb { @apply bg-or; }
+  .o label:has(input:checked), .modes label:has(input:checked) { @apply border-or bg-or-soft; }
+  #m { background: rgba(17, 17, 19, .45); backdrop-filter: blur(6px); }
+
+  /* No numbering: step lists and answer options get a mark instead of a number or letter */
+  .sl { counter-reset: none !important; }
+  .sl li::before, .opt::before { content: "" !important; background: #111113 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/15px no-repeat !important; }
+  .opt::before { background: #fff !important; border: 2px solid #d6d6db; width: 20px !important; height: 20px !important; }
+
+  /* Scroll reveal (added by the script at the end of the page) */
+  .rvjs .rv { opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1), filter .8s; }
+  .rvjs .rv.in { opacity: 1; transform: none; filter: none; }
+}
+
+@media (max-width: 1000px) {
+  nav ul { @apply hidden; }
+  .mb { @apply inline-flex; }
+  nav ul.o { @apply absolute left-0 right-0 top-[calc(100%+8px)] flex flex-col rounded-3xl border border-line bg-white p-3 shadow-lift; }
+  nav ul.o a { @apply px-4 py-3 text-[17px] text-ink; }
+  nav ul.o .mi { @apply block; }
+}
+@media (max-width: 520px) {
+  .hero .cta .btn { @apply w-full; }
+  nav { @apply pl-4; }
+}
+@media print {
+  nav { position: static; box-shadow: none; }
+  .rvjs .rv { opacity: 1 !important; transform: none !important; filter: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<nav aria-label="Main"><a class="lg" href="index.html" aria-label="CyberAware home"><img src="img/cyberlogo.png" alt="CyberAware" onerror="this.replaceWith(document.createTextNode('CyberAware'))"></a><a class="btn out" href="safesell.html"><i data-lucide="arrow-left"></i>SafeSell</a></nav>
+<main>
+<span class="tag">Early version &middot; SafeSell Nigeria</span>
+<h1>Seller security self-check</h1>
+<p class="lead">Answer 14 quick questions about how you run your online business. You get a score and the habits to fix first. Your answers stay on your device and are not sent to us.</p>
+<form id="f" novalidate></form>
+<button class="btn" id="go" type="button">See my result</button>
+<div class="res" id="res" role="status" aria-live="polite"></div>
+<p class="note">This is a self-assessment, not a security audit. It is a starting point for better habits.</p>
+</main>
+<footer><span>&copy; <span id="yr"></span> CyberAware Initiative</span><a href="privacy.html">Privacy notice</a></footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);$('#yr').textContent=new Date().getFullYear();
+const Q=[
+["I use a different password for each important account (email, bank, social media).","Use a unique password for each account. A password manager or a written list kept safely at home is better than reusing one."],
+["I have two-step verification turned on for my email.","Turn on two-step verification for your email first. Whoever controls your email can reset your other accounts."],
+["I have two-step verification (PIN) turned on for WhatsApp.","In WhatsApp, turn on two-step verification and add a recovery email, so a stolen code alone cannot take your account."],
+["I never share OTPs, PINs or my BVN with anyone, even someone who sounds official.","Never share them. No bank or platform will ask. Hang up and call the number on your card."],
+["I confirm payments in my own bank app before I release goods.","Check your own bank app. Screenshots and SMS alerts can be faked."],
+["I do not refund a stranger who says they sent money by mistake. I let my bank handle it.","Tell your bank and let them reverse it. Many wrong-transfer calls follow a fake alert."],
+["I check unusual customer requests (rush, new number, overpayment) by calling back on a trusted number.","Slow down and verify. Pressure to act fast is the main scam tactic."],
+["I keep records of orders, chats and payments.","Save screenshots, receipts and chats. They are your evidence if you need to report a scam."],
+["I know exactly who to call in the first hour if I am scammed.","Write down your bank's number from your card and keep it saved. Block the account or card first."],
+["My recovery email and phone number are current on my business accounts.","Update recovery details now. They are how you get back in if an account is taken."],
+["My phone and business apps are up to date, and my screen locks with a PIN or fingerprint.","Turn on automatic updates and a screen lock. A lost or outdated phone is an easy way in."],
+["I have checked the privacy settings on my business pages and WhatsApp.","Hide your personal number and details where you can, and limit who can add you to groups."],
+["I only install apps from the official store and give them the permissions they need.","Remove apps you do not use, and refuse contact or SMS access unless the app truly needs it."],
+["I avoid logging in to bank or business accounts on public Wi-Fi.","Use mobile data for money matters, or a trusted VPN if you must use public Wi-Fi."]];
+const K='cyberaware_selfcheck';
+$('#f').innerHTML=Q.map((q,i)=>`<fieldset><legend>${q[0]}</legend><div class="o"><label><input type="radio" name="q${i}" value="1">Yes</label><label><input type="radio" name="q${i}" value="0">Not yet</label></div></fieldset>`).join('');
+const rd=()=>{try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}};
+$('#go').onclick=()=>{
+ const a=Q.map((_,i)=>document.querySelector(`input[name=q${i}]:checked`));
+ if(a.some(x=>!x)){$('#res').style.display='block';$('#res').innerHTML='<p>Please answer all 10 questions first.</p>';return}
+ const s=a.filter(x=>x.value==='1').length,miss=Q.filter((_,i)=>a[i].value==='0'),prev=rd();
+ try{localStorage.setItem(K,JSON.stringify({s,d:new Date().toISOString().slice(0,10)}))}catch(e){}
+ const chg=prev?`<p class="chg">Last time (${prev.d}): ${prev.s}/10. ${s>prev.s?'You improved by '+(s-prev.s)+'.':s===prev.s?'No change yet.':'Lower than last time, so check the items below.'}</p>`:'<p class="chg">Come back in about a month to see whether your habits improved.</p>';
+ $('#res').innerHTML=`<div class="score">${s}/10</div>${chg}${miss.length?`<h2>Fix these first</h2><ul>${miss.map(m=>`<li>${m[1]}</li>`).join('')}</ul>`:'<h2>Strong habits</h2><p style="color:var(--mut)">You are doing the basics well. Keep checking, and share what you know with other sellers.</p>'}`;
+ $('#res').style.display='block';$('#res').scrollIntoView({behavior:'smooth'});
+};
+</script>
+<!-- Lucide icons and scroll reveal (same in every page) -->
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+(() => {
+  if (window.lucide) lucide.createIcons();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const els = [...document.querySelectorAll('main > section, main > header, .hero, .c, .rv')];
+  document.documentElement.classList.add('rvjs');
+  els.forEach(e => {
+    e.classList.add('rv');
+    if (e.classList.contains('c')) e.style.transitionDelay = ([...e.parentNode.children].indexOf(e) % 4) * 70 + 'ms';
+  });
+  const io = new IntersectionObserver(list => list.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(e => io.observe(e));
+})();
+</script>
+</body>
+</html>

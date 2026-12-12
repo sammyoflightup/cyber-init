@@ -4,99 +4,164 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CyberAware Initiative | Practical online safety education</title>
+<meta name="claude:search" content="Website for a Nigerian online-safety education initiative: scam-awareness lessons, a scam-spotting quiz, a live session series, a small-seller safety programme and a free on-device scam message checker. Clean light pages with big type, bento cards and orange accents.">
 <meta name="description" content="Practical scam-awareness education for individuals, small online sellers and communities, with real examples from Nigeria.">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta property="og:title" content="CyberAware Initiative">
+<meta property="og:description" content="Spot the trap before you click, share or pay. Free scam-awareness education from Nigeria.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d1b26;--card:#eaf0f5;--ink:#0d1b26;--mut:#44566a;--soft:#fff;--gold:#c9962f;--line:#d5dee6;--pill:#0d1b26;--pt:#fff;--rd:#8c2f20;--gd:#7a5410;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a141d;--card:#14283a;--ink:#e9eff5;--mut:#a9bbcc;--soft:#1b3248;--line:#243a4e;--pill:#e3b95a;--pt:#1b1304;--rd:#ff9d8c;--gd:#e3b95a}}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{background:radial-gradient(800px 420px at 85% 0,rgba(201,150,47,.2),transparent 60%),var(--bg);color:var(--ink);font:400 16px/1.55 Outfit,system-ui,sans-serif;padding:clamp(10px,3vw,40px)}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:200}
-.skip:focus{left:8px}
-.page{max-width:1160px;margin:auto;background:var(--card);padding:clamp(14px,2.6vw,30px)}
-.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px;color:var(--ink);text-decoration:none}
-.btn{display:inline-flex;align-items:center;gap:6px;background:var(--pill);color:var(--pt);border:0;border-radius:999px;padding:11px 22px;font:500 15px Outfit,sans-serif;text-decoration:none;cursor:pointer}
-.btn.l{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.4)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;position:relative}
-nav .lg{display:flex;align-items:center;font-size:22px;font-weight:500;text-decoration:none}
-nav .lg img{height:80px;width:auto;max-width:240px;object-fit:contain}
-nav ul{display:flex;gap:clamp(6px,1.4vw,20px);list-style:none;padding:0;font-size:15px}
-nav ul a{text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid transparent}
-nav ul a:hover{border-color:var(--line)}
-nav ul .mi{display:none}
-.mb{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font:500 14px Outfit,sans-serif;cursor:pointer}
-@media(max-width:1000px){nav ul{display:none}.mb{display:block}nav ul.o{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px}nav ul.o a{display:block;padding:11px 14px;font-size:17px}nav ul.o .mi{display:block}}
-@media(max-width:480px){nav>.btn{display:none}nav .lg img{height:56px}}
-.hero{border-radius:26px;color:#fff;text-align:center;padding:clamp(40px,8vw,80px) clamp(18px,4vw,40px);background:radial-gradient(600px 320px at 85% 8%,rgba(201,150,47,.38),transparent 65%),linear-gradient(160deg,#14283a,#0d1b26)}
-.hero h1{font-weight:300;font-size:clamp(32px,5.2vw,58px);line-height:1.12;letter-spacing:-.02em;max-width:18ch;margin:0 auto 16px;text-wrap:balance}
-.hero .lead{font-weight:300;font-size:clamp(15px,1.5vw,18px);max-width:56ch;margin:0 auto 24px}
-.hero .btn{background:#c9962f;color:#1b1304}.hero .btn.l{background:rgba(255,255,255,.08);color:#fff}
-.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.msg{width:min(420px,100%);margin:32px auto 0;background:#f4f6f8;color:#16212b;border-radius:22px;padding:18px 20px;text-align:left;font-size:14.5px}
-.msg-h{display:flex;justify-content:space-between;font-size:12.5px;color:#556473;margin-bottom:8px}
-.msg mark{background:none;color:inherit;text-decoration:underline wavy #e0604d;text-underline-offset:4px}
-.msg ul{list-style:none;padding:10px 0 0;margin-top:10px;border-top:1px solid #d3dbe2;font-size:13px;color:#8c2f20}
-.msg li:before{content:"\2715  ";font-weight:700}
-.sec{display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(20px,3vw,32px);padding:clamp(34px,6vw,56px) 0;border-bottom:1px solid var(--line)}
-.intro{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
-.intro p{font-size:clamp(19px,2vw,23px);line-height:1.4}
-@media(max-width:900px){.sec{grid-template-columns:1fr}}
-@media(min-width:901px){.intro{position:sticky;top:20px;align-self:start}}
-.g2,.g3{display:grid;gap:16px}
-.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
-@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}}
-.c{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:8px;align-content:start}
-.c h3{font-weight:500;font-size:20px}
-.c p,.c li{font-size:15px;color:var(--mut)}
-.c p b{display:block;font-size:13px;font-weight:600;color:var(--rd)}
-.c p.dd{background:rgba(201,150,47,.15);border-radius:14px;padding:10px 14px;color:var(--ink)}
-.c p.dd b{color:var(--gd)}
-.tag{justify-self:start;font-size:12.5px;border-radius:999px;padding:3px 12px;background:rgba(201,150,47,.2);color:var(--gd);font-weight:500}
-.tag.ok{background:#dff1e3;color:#1e5a2e}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.stats .c{text-align:center}
-.stats b{font-size:clamp(26px,3.6vw,36px);font-weight:400}
-.stats span{font-size:14px;color:var(--mut)}
-@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
-.note{font-size:14px;color:var(--mut);margin-top:12px}
-.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.gg figure{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#14283a;color:#a9bbcc;display:grid;place-items:center;text-align:center;font-size:13px;padding:14px;position:relative}
-.gg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-details.g{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
-details.g+details.g{margin-top:10px}
-details.g summary{cursor:pointer;font-weight:500;font-size:17px}
-details.g p{color:var(--mut);font-size:15px;margin-top:8px}
-.sl{list-style:none;padding:0;display:grid;gap:12px;counter-reset:s}
-.sl li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:14px;background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:16px 20px}
-.sl li:before{content:counter(s);width:36px;height:36px;border-radius:50%;background:#0d1b26;color:#e3b95a;display:grid;place-items:center;font-weight:500}
-.sl b{display:block;font-weight:500;font-size:18px}.sl span{color:var(--mut);font-size:15px}
-.links{list-style:none;padding:0}
-.links a{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:15px}
-.links a:after{content:"\2197"}
-.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.roles button{text-align:left;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:22px;font:inherit;cursor:pointer;min-height:140px}
-.roles button:hover{background:var(--gold);color:#1b1304}
-.roles strong{display:block;font-size:21px;font-weight:500;margin-bottom:6px}
-.roles span{font-size:14.5px}
-.share{display:inline-flex;gap:8px;align-items:center;background:#1f8f4e;color:#fff;border-radius:999px;padding:9px 18px;text-decoration:none;font-size:14.5px;font-weight:500}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:28px;color:var(--mut);font-size:14px}
-footer .l{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
-#m{position:fixed;inset:0;background:rgba(5,10,15,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+/* Page-only styles: sign-up dialog and photo gallery */
+#m{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
 #m.o{display:flex}
-.box{background:var(--card);border-radius:26px;padding:28px;width:100%;max-width:440px;position:relative;max-height:calc(100dvh - 32px);overflow:auto}
-.box h3{font-weight:500;font-size:24px;margin-bottom:16px;padding-right:28px}
+.box{padding:28px;width:100%;max-width:440px;position:relative;max-height:calc(100dvh - 32px);overflow:auto}
+.box h3{font-weight:600;font-size:24px;letter-spacing:-.02em;margin-bottom:16px;padding-right:28px}
 .box form{display:grid;gap:12px}
-.box input:not([type=checkbox]){padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit}
+.box input:not([type=checkbox]){padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:16px}
 .box label{font-size:14px;color:var(--mut)}
-.box .ck{display:flex;gap:10px;align-items:flex-start}
+.box .ck{display:flex;gap:10px;align-items:flex-start;border:0;box-shadow:none;padding:0}
 .x{position:absolute;top:12px;right:16px;background:none;border:0;color:var(--mut);font-size:28px;cursor:pointer}
 #fb{display:none;text-align:center;font-size:14px;color:var(--mut)}
 #err{display:none;color:var(--rd);font-size:14px}
-@media(max-width:480px){.page{padding:12px}.hero .cta .btn{width:100%;justify-content:center}.sl li{grid-template-columns:1fr}.gg{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.gg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style>
+<!-- Tailwind CSS (Play CDN). The config and shared styles below are the same in every page. -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = {
+  corePlugins: { preflight: false },
+  theme: {
+    extend: {
+      colors: {
+        ink: '#111113', mut: '#62656f', line: '#ebebee', soft: '#f5f5f4', paper: '#fafaf9',
+        or: { DEFAULT: '#f47c1c', light: '#ff9a45', soft: '#fff1e5', dark: '#b4520a' },
+        navy: '#1d3557', bad: { DEFAULT: '#a2321f', soft: '#fdecea' },
+      },
+      fontFamily: { sans: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'] },
+      boxShadow: {
+        card: '0 1px 0 rgba(17,17,19,.04),0 12px 32px -18px rgba(17,17,19,.18)',
+        lift: '0 2px 0 rgba(17,17,19,.04),0 30px 60px -30px rgba(17,17,19,.35)',
+        float: '0 24px 40px -22px rgba(17,17,19,.45)',
+        glow: '0 10px 24px -12px rgba(244,124,28,.85)',
+      },
+      keyframes: { marquee: { to: { transform: 'translateX(-50%)' } } },
+      animation: { marquee: 'marquee 38s linear infinite' },
+    },
+  },
+};
+</script>
+<style type="text/tailwindcss">
+/* Shared CyberAware styles (Framer-style look), written with Tailwind @apply. */
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: #fafaf9; --card: #fff; --ink: #111113; --mut: #62656f; --soft: #f5f5f4; --line: #ebebee;
+    --gold: #f47c1c; --goldl: #ff9a45; --gd: #b4520a; --pill: #111113; --pt: #fff; --rd: #b3392a;
+    --or: #f47c1c; --orl: #fff1e5; --ok: #1e6b3a; --okb: #e5f5eb; --no: #b3392a; --nob: #fbe9e6;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; border-width: 0; border-style: solid; border-color: #ebebee; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-paper font-sans text-base leading-relaxed text-ink; overflow-x: clip; }
+  a { color: inherit; }
+  :focus-visible { @apply rounded-md outline outline-2 outline-offset-[3px] outline-or; }
+  input[type=checkbox], input[type=radio] { accent-color: #f47c1c; }
+  table { @apply w-full border-collapse overflow-hidden rounded-2xl bg-white text-[15px] shadow-card; }
+  th, td { @apply border-b border-line px-4 py-3 text-left text-mut; }
+  th { @apply font-medium text-ink; }
+  [data-lucide] { width: 1.15em; height: 1.15em; stroke-width: 1.8; flex: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+}
+
+@layer components {
+  .skip { @apply absolute -left-[999px] top-2 z-[200] rounded-lg bg-white px-3.5 py-2 text-black; }
+  .skip:focus { @apply left-2; }
+  .page { @apply mx-auto max-w-[1200px] px-4 pb-6 sm:px-8; }
+
+  /* Buttons */
+  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent bg-ink px-5 py-3 text-[15px] font-medium text-white no-underline transition duration-300 hover:-translate-y-0.5 hover:shadow-lift disabled:cursor-not-allowed disabled:opacity-50; font-family: inherit; }
+  .btn.gold { @apply bg-or text-white shadow-glow hover:bg-or-light; }
+  .btn.out, .btn.l { @apply border-line bg-white text-ink hover:border-ink/20; }
+
+  /* Floating glass nav */
+  nav { @apply sticky top-3 z-50 my-3 flex items-center justify-between gap-3 rounded-full border border-black/5 bg-white/75 py-2 pl-5 pr-2 shadow-card backdrop-blur-xl; }
+  .lg { @apply flex items-center text-[19px] font-semibold tracking-tight no-underline; }
+  .lg img { @apply h-10 w-auto max-w-[160px] object-contain; }
+  nav > .btn { @apply !py-2.5; }
+  nav ul { @apply m-0 flex list-none gap-0.5 p-0; }
+  nav ul a { @apply block whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] text-mut no-underline transition hover:bg-soft hover:text-ink max-[1180px]:px-2 max-[1180px]:text-sm; }
+  nav ul .mi { @apply hidden; }
+  .mb { @apply ml-auto hidden cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink; font-family: inherit; }
+
+  /* Page heroes: big, tight, centred type */
+  .hero { @apply mx-auto max-w-[980px] px-2 pb-6 pt-14 text-center text-ink sm:pt-24; }
+  .hero h1 { @apply mx-auto mb-5 max-w-[16ch] font-semibold leading-[.98] tracking-[-0.045em]; font-size: clamp(40px, 7vw, 84px); text-wrap: balance; }
+  .hero p, .hero .lead { @apply mx-auto max-w-[56ch] text-mut; font-size: clamp(16px, 1.6vw, 19px); }
+  .hero .cta, .cta { @apply mt-7 flex flex-wrap justify-center gap-2.5; }
+  .hero .tag { @apply mb-5; }
+
+  /* Sections */
+  .sec { @apply grid grid-cols-1 gap-6 border-t border-line py-14 md:py-24 lg:grid-cols-[1fr_1.6fr] lg:gap-12; }
+  .intro { @apply flex flex-col items-start gap-4 lg:sticky lg:top-28 lg:self-start; }
+  .intro p { @apply font-medium leading-[1.12] tracking-[-0.03em]; font-size: clamp(24px, 3vw, 38px); text-wrap: balance; }
+  .pill { @apply inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-[13px] font-medium text-mut no-underline shadow-card; }
+  .pill::before { content: ""; @apply h-1.5 w-1.5 rounded-full bg-or; }
+  .tag { @apply inline-flex items-center gap-1.5 justify-self-start rounded-full bg-or-soft px-3 py-1 text-[12.5px] font-medium text-or-dark; }
+  .tag.ok, .tag.done { @apply bg-[#e5f5eb] text-[#1e6b3a]; }
+  .g2, .g3 { @apply grid grid-cols-1 gap-4; }
+  .g2 { @apply sm:grid-cols-2; }
+  .g3 { @apply md:grid-cols-3; }
+  .c { @apply grid content-start gap-2.5 rounded-[26px] border border-black/5 bg-white p-6 shadow-card transition duration-500 hover:-translate-y-1 hover:shadow-lift; }
+  .c h3 { @apply text-[21px] font-semibold tracking-tight; }
+  .c p, .c li { @apply text-[15px] text-mut; }
+  .c ul { @apply grid gap-1 pl-[18px]; }
+  .ic { @apply grid h-11 w-11 place-items-center rounded-2xl bg-soft text-ink; }
+  .ic [data-lucide], .ic svg { @apply h-5 w-5; }
+  .note { @apply mt-3 text-sm text-mut; }
+  .tw { @apply overflow-x-auto; }
+  footer { @apply mt-10 flex flex-wrap justify-between gap-4 border-t border-line pt-8 text-sm text-mut; }
+  footer a { @apply no-underline hover:text-ink; }
+  footer .l { @apply flex flex-wrap gap-4; }
+
+  /* Page widgets in the new look */
+  .facts { @apply border border-line bg-white text-ink shadow-card; }
+  .ck, .fm, .thx, details, .res, .sl li, .roles button, .tl li, .ms li, .box { @apply rounded-[22px] border border-black/5 bg-white shadow-card; }
+  .c p b { @apply text-or-dark; }
+  .c p.dd { @apply rounded-2xl bg-or-soft; }
+  .roles button:hover { @apply border-or bg-or-soft text-ink; }
+  .tl { @apply border-l-or; }
+  .tl li::before { @apply bg-or; }
+  .gg figure { @apply rounded-[26px] border border-dashed border-[#d6d6db] text-mut; background: linear-gradient(160deg, #f5f5f4, #ececea); }
+  .fl { @apply text-mut; background: radial-gradient(260px 180px at 80% 10%, #fff1e5, transparent 70%), #f5f5f4; }
+  .fl b { @apply text-or; }
+  .ck .bar i, #cb { @apply bg-or; }
+  .o label:has(input:checked), .modes label:has(input:checked) { @apply border-or bg-or-soft; }
+  #m { background: rgba(17, 17, 19, .45); backdrop-filter: blur(6px); }
+
+  /* No numbering: step lists and answer options get a mark instead of a number or letter */
+  .sl { counter-reset: none !important; }
+  .sl li::before, .opt::before { content: "" !important; background: #111113 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/15px no-repeat !important; }
+  .opt::before { background: #fff !important; border: 2px solid #d6d6db; width: 20px !important; height: 20px !important; }
+
+  /* Scroll reveal (added by the script at the end of the page) */
+  .rvjs .rv { opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1), filter .8s; }
+  .rvjs .rv.in { opacity: 1; transform: none; filter: none; }
+}
+
+@media (max-width: 1000px) {
+  nav ul { @apply hidden; }
+  .mb { @apply inline-flex; }
+  nav ul.o { @apply absolute left-0 right-0 top-[calc(100%+8px)] flex flex-col rounded-3xl border border-line bg-white p-3 shadow-lift; }
+  nav ul.o a { @apply px-4 py-3 text-[17px] text-ink; }
+  nav ul.o .mi { @apply block; }
+}
+@media (max-width: 520px) {
+  .hero .cta .btn { @apply w-full; }
+  nav { @apply pl-4; }
+}
+@media print {
+  nav { position: static; box-shadow: none; }
+  .rvjs .rv { opacity: 1 !important; transform: none !important; filter: none !important; }
+}
 </style>
 </head>
 <body>
@@ -108,155 +173,176 @@ footer .l{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
   <ul id="nv">
     <li><a href="#problem">Why it matters</a></li>
     <li><a href="#traps">Know the traps</a></li>
-    <li><a href="#learn">Learning centre</a></li>
-    <li><a href="#series">Cyber Trap Series</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#learn">Learning</a></li>
+    <li><a href="#series">Series</a></li>
     <li><a href="#programmes">Programmes</a></li>
-    <li><a href="#impact">Our impact</a></li>
+    <li><a href="#impact">Impact</a></li>
     <li class="mi"><a href="#join">Get involved</a></li>
   </ul>
-  <button class="mb" aria-expanded="false" aria-controls="nv">Menu</button>
-  <a class="btn" href="#join">Get involved</a>
+  <button class="mb" aria-expanded="false" aria-controls="nv"><i data-lucide="menu"></i>Menu</button>
+  <div class="flex items-center gap-2 max-[400px]:hidden"><a class="btn out !py-2.5 max-sm:hidden min-[1001px]:max-[1280px]:hidden" href="register.html">Register</a><a class="btn gold !py-2.5" href="#join">Get involved</a></div>
 </nav>
 
 <main id="main">
-<header class="hero" id="top">
-  <h1>Spot the trap before you click, share or pay.</h1>
-  <p class="lead">Practical scam-awareness education for individuals, small online sellers and communities, using real examples from Nigeria.</p>
-  <div class="cta">
-    <a class="btn" href="quiz.html">Take the 2-minute quiz</a>
-    <a class="btn l" href="series.html">Watch the Cyber Trap Series</a>
+<header class="relative pt-12 text-center sm:pt-20" id="top">
+  <a class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-black/5 bg-white py-1.5 pl-1.5 pr-4 text-left no-underline shadow-card transition hover:shadow-lift" href="series.html">
+    <span class="flex" aria-hidden="true">
+      <i class="grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-or text-white"><i data-lucide="shield-check" class="!h-4 !w-4"></i></i>
+      <i class="-ml-2 grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-navy text-white"><i data-lucide="smartphone" class="!h-4 !w-4"></i></i>
+      <i class="-ml-2 grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-ink text-white"><i data-lucide="message-square-warning" class="!h-4 !w-4"></i></i>
+    </span>
+    <span><b class="block text-[14.5px] font-semibold leading-tight">Session 1 held</b><small class="text-xs text-mut">Cyber Trap Series, 12 July 2025</small></span>
+    <i data-lucide="arrow-right" class="text-mut"></i>
+  </a>
+  <h1 class="mx-auto mb-6 max-w-[13ch] text-[clamp(44px,8vw,96px)] font-semibold leading-[.95] tracking-[-0.05em] [text-wrap:balance]">Spot the <span class="mx-[.04em] inline-flex h-[.8em] w-[1.45em] -translate-y-[.06em] items-center justify-center rounded-full bg-or-soft align-middle text-or" aria-hidden="true"><i data-lucide="fish-symbol" class="!h-[.55em] !w-[.55em] ![stroke-width:2.2]"></i></span> trap before you click, share or pay.</h1>
+  <p class="mx-auto max-w-[46ch] text-[clamp(16px,1.7vw,20px)] text-mut">Practical scam-awareness education for individuals, small online sellers and communities, using real examples from Nigeria.</p>
+  <div class="mt-8 flex flex-wrap justify-center gap-2.5 max-sm:flex-col">
+    <a class="btn !px-6" href="quiz.html">Take the 2-minute quiz <i data-lucide="arrow-right"></i></a>
+    <a class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-line bg-white px-5 text-[15px] text-mut no-underline shadow-card transition hover:border-or hover:text-ink" href="check.html"><i data-lucide="search"></i>Paste a suspicious message to check it</a>
   </div>
-  <div class="msg" role="img" aria-label="Example scam text message with three warning signs">
-    <div class="msg-h"><span>SMS from unknown number</span><span>09:14</span></div>
-    <p><mark>URGENT: your account will be blocked today.</mark> <mark>Verify here: secure-acct-verify.co/login</mark> and <mark>send your BVN and OTP.</mark></p>
-    <ul><li>Pressure to act fast</li><li>A link that is not your bank's</li><li>Asks for details no bank asks by text</li></ul>
+
+  <div class="relative mx-auto mt-14 flex min-h-[460px] max-w-[940px] justify-center max-sm:min-h-0 max-sm:flex-col max-sm:items-center">
+    <ul class="absolute left-0 top-12 z-[1] hidden w-[260px] list-none gap-2.5 p-0 text-left lg:grid" aria-label="Habits that stop most scams">
+      <li class="flex items-center gap-2.5 justify-self-start rounded-2xl border border-black/5 bg-white shadow-card origin-left scale-[.82] px-3 py-2 text-[13px] text-mut opacity-25"><i data-lucide="shield-check"></i>Report it and warn others</li>
+      <li class="flex items-center gap-2.5 justify-self-start rounded-2xl border border-black/5 bg-white shadow-card origin-left scale-90 px-3 py-2 text-[13px] text-mut opacity-50"><i data-lucide="shield-check"></i>Call back on the official number</li>
+      <li class="flex items-center gap-2.5 justify-self-start rounded-2xl border border-black/5 bg-white shadow-card px-4 py-3 text-[15px] font-semibold text-ink [&>svg]:text-or"><i data-lucide="shield-check"></i>Never share your OTP or PIN</li>
+      <li class="flex items-center gap-2.5 justify-self-start rounded-2xl border border-black/5 bg-white shadow-card origin-left scale-90 px-3 py-2 text-[13px] text-mut opacity-50"><i data-lucide="shield-check"></i>Check the balance in your own bank app</li>
+      <li class="flex items-center gap-2.5 justify-self-start rounded-2xl border border-black/5 bg-white shadow-card origin-left scale-[.82] px-3 py-2 text-[13px] text-mut opacity-25"><i data-lucide="shield-check"></i>Don't open links in unexpected messages</li>
+    </ul>
+    <a class="absolute right-4 top-2 z-[3] grid w-[200px] -rotate-[8deg] gap-1 rounded-[24px] border border-black/5 bg-gradient-to-br from-white to-[#fff6ee] px-4 py-4 text-left text-ink no-underline shadow-float transition duration-500 hover:-rotate-[3deg] max-sm:relative max-sm:inset-auto max-sm:order-first max-sm:mb-4 max-sm:w-[min(300px,80vw)] max-sm:rotate-0" href="quiz.html"><span class="ic !h-9 !w-9 !rounded-xl bg-or-soft text-or"><i data-lucide="circle-help"></i></span><b class="mt-1 text-xl font-semibold leading-tight tracking-tight">Scam quiz</b><span class="text-[13px] text-mut">Real Nigerian scenarios, with an answer explained every time</span></a>
+    <div class="relative z-[2] h-[460px] w-[min(310px,80vw)] rounded-t-[46px] bg-gradient-to-br from-[#2a2d35] to-[#111113] px-3 pt-3 shadow-[0_40px_60px_-30px_rgba(17,17,19,.55)] [mask-image:linear-gradient(#000_72%,transparent)] max-sm:h-[380px]" role="img" aria-label="Example scam text message with three warning signs">
+      <div class="h-full rounded-t-[36px] bg-gradient-to-b from-[#f7f7f8] to-[#ececef] px-3.5 py-4 text-left text-sm text-ink">
+        <div class="mb-5 flex items-center justify-between text-[11.5px] text-mut"><span>09:14</span><span class="font-semibold text-ink">Unknown number</span><i data-lucide="signal" class="!h-3.5 !w-3.5"></i></div>
+        <div class="rounded-[18px] rounded-bl-md bg-white px-3.5 py-3 leading-normal shadow-card [&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline [&_mark]:decoration-wavy [&_mark]:decoration-[#e0604d] [&_mark]:underline-offset-4"><mark>URGENT: your account will be blocked today.</mark> <mark>Verify here: secure-acct-verify.co/login</mark> and <mark>send your BVN and OTP.</mark></div>
+        <ul class="mt-4 grid list-none gap-1.5 p-0">
+          <li class="flex items-center gap-2 rounded-xl bg-bad-soft px-2.5 py-1.5 text-[12.5px] text-bad"><i data-lucide="circle-x" class="!h-3.5 !w-3.5"></i>Pressure to act fast</li>
+          <li class="flex items-center gap-2 rounded-xl bg-bad-soft px-2.5 py-1.5 text-[12.5px] text-bad"><i data-lucide="circle-x" class="!h-3.5 !w-3.5"></i>A link that is not your bank's</li>
+          <li class="flex items-center gap-2 rounded-xl bg-bad-soft px-2.5 py-1.5 text-[12.5px] text-bad"><i data-lucide="circle-x" class="!h-3.5 !w-3.5"></i>Asks for details no bank asks by text</li>
+        </ul>
+      </div>
+    </div>
+    <a class="absolute right-[76px] top-[188px] z-[3] grid w-[200px] rotate-[7deg] gap-1 rounded-[24px] border border-black/5 bg-gradient-to-br from-white to-[#fff6ee] px-4 py-4 text-left text-ink no-underline shadow-float transition duration-500 hover:rotate-[2deg] max-sm:relative max-sm:inset-auto max-sm:mt-3 max-sm:w-[min(300px,80vw)] max-sm:rotate-0" href="check.html"><span class="ic !h-9 !w-9 !rounded-xl bg-or text-white"><i data-lucide="lock"></i></span><b class="mt-1 text-xl font-semibold leading-tight tracking-tight">SafeCheck</b><span class="text-[13px] text-mut">Runs on your phone. Nothing you paste is sent.</span></a>
+    <svg class="absolute -right-3 -top-6 z-0 h-[300px] w-[200px] fill-none stroke-or opacity-60 [stroke-width:1.4] max-sm:hidden" viewBox="0 0 200 300" aria-hidden="true"><path d="M20 10c120 10 190 90 150 170-25 50-90 60-120 110"/></svg>
   </div>
 </header>
 
+<div class="relative -mx-4 overflow-hidden border-y border-line bg-white py-4 text-[15px] font-medium text-mut sm:-mx-8 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]" aria-hidden="true">
+  <div class="flex w-max animate-marquee"><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Fake bank alerts</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Phishing links</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>OTP theft</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Impersonation</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Loan app threats</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Fake grants</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Wrong transfer refunds</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Cloned pages</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Fake delivery fees</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Fake bank alerts</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Phishing links</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>OTP theft</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Impersonation</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Loan app threats</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Fake grants</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Wrong transfer refunds</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Cloned pages</span><span class="inline-flex items-center gap-3 px-6"><i data-lucide="shield-check" class="text-or"></i>Fake delivery fees</span></div>
+</div>
+
 <section class="sec" id="problem">
   <div class="intro"><span class="pill">Why it matters</span><p>Most online fraud starts with a person being rushed or tricked, not with a hacked system. So we teach people.</p></div>
-  <div class="g3">
-    <div class="c"><h3>Who we serve</h3><p>Everyday internet users, students, and small online sellers who handle money and customer messages on their phones.</p></div>
-    <div class="c"><h3>The problem</h3><p>Fake bank alerts, phishing texts, impersonation and OTP theft are common, and many people have never been shown how to spot them.</p></div>
-    <div class="c"><h3>Our approach</h3><p><b>Learn, test, protect.</b>Short lessons, a realistic scenario, and a quiz to check what stuck.</p></div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class="c sm:col-span-2 !bg-ink !text-white"><span class="ic !bg-white/10 !text-white"><i data-lucide="graduation-cap"></i></span><h3 class="!text-[28px]">Learn, test, protect.</h3><p class="!text-white/70">Short lessons, a realistic scenario, and a quiz to check what stuck.</p></div>
+    <div class="c"><span class="ic"><i data-lucide="users"></i></span><h3>Who we serve</h3><p>Everyday internet users, students, and small online sellers who handle money and customer messages on their phones.</p></div>
+    <div class="c"><span class="ic"><i data-lucide="siren"></i></span><h3>The problem</h3><p>Fake bank alerts, phishing texts, impersonation and OTP theft are common, and many people have never been shown how to spot them.</p></div>
   </div>
 </section>
 
 <section class="sec" id="traps">
   <div class="intro"><span class="pill">Know the traps</span><p>Four scams people meet most often. Learn how each looks and what to do.</p></div>
-  <div class="g2">
-    <article class="c"><h3>Phishing</h3><p><b>What it looks like</b>A message with a link asking you to verify, update or unblock an account.</p><p class="dd"><b>What to do</b>Do not click. Open your bank's official app or type the address yourself.</p></article>
-    <article class="c"><h3>Fake alerts</h3><p><b>What it looks like</b>A credit alert for money that never arrived, followed by a plea to send it back.</p><p class="dd"><b>What to do</b>Check your balance in your bank app. Never trust the SMS alone.</p></article>
-    <article class="c"><h3>Impersonation</h3><p><b>What it looks like</b>Someone posing as a bank officer, a customer, or a friend with a "new number".</p><p class="dd"><b>What to do</b>End the call. Reach the person on a number or account you already trust.</p></article>
-    <article class="c"><h3>OTP, PIN and BVN theft</h3><p><b>What it looks like</b>An urgent request for a one-time code, your PIN or your BVN.</p><p class="dd"><b>What to do</b>Never share them. A real bank does not ask by text or call.</p></article>
+  <div class="g2"><article class="c"><span class="ic"><i data-lucide="mail-warning"></i></span><h3>Phishing</h3><p><b class="block text-[13px] font-semibold">What it looks like</b>A message with a link asking you to verify, update or unblock an account.</p><p class="dd !text-ink px-4 py-3"><b class="block text-[13px] font-semibold">What to do</b>Do not click. Open your bank's official app or type the address yourself.</p></article><article class="c"><span class="ic"><i data-lucide="banknote"></i></span><h3>Fake alerts</h3><p><b class="block text-[13px] font-semibold">What it looks like</b>A credit alert for money that never arrived, followed by a plea to send it back.</p><p class="dd !text-ink px-4 py-3"><b class="block text-[13px] font-semibold">What to do</b>Check your balance in your bank app. Never trust the SMS alone.</p></article><article class="c"><span class="ic"><i data-lucide="user-x"></i></span><h3>Impersonation</h3><p><b class="block text-[13px] font-semibold">What it looks like</b>Someone posing as a bank officer, a customer, or a friend with a "new number".</p><p class="dd !text-ink px-4 py-3"><b class="block text-[13px] font-semibold">What to do</b>End the call. Reach the person on a number or account you already trust.</p></article><article class="c"><span class="ic"><i data-lucide="key-round"></i></span><h3>OTP, PIN and BVN theft</h3><p><b class="block text-[13px] font-semibold">What it looks like</b>An urgent request for a one-time code, your PIN or your BVN.</p><p class="dd !text-ink px-4 py-3"><b class="block text-[13px] font-semibold">What to do</b>Never share them. A real bank does not ask by text or call.</p></article></div>
+</section>
+
+<section class="sec" id="tools">
+  <div class="intro"><span class="pill">Free tools</span><p>Practise, check and protect yourself. Everything runs in your browser.</p></div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <a class="c group sm:col-span-2 !bg-gradient-to-br from-[#1a1b1f] to-ink !text-white no-underline" href="check.html"><span class="ic !bg-or !text-white"><i data-lucide="search"></i></span><h3 class="!text-[28px]">SafeCheck</h3><p class="max-w-[48ch] !text-white/70">Paste a text, WhatsApp message or payment alert and see the warning signs it contains. Nothing you paste leaves your phone.</p><span class="mt-2 inline-flex items-center gap-2 font-medium text-or-light">Check a message <i data-lucide="arrow-right" class="transition group-hover:translate-x-1"></i></span></a>
+    <a class="c group no-underline" href="quiz.html"><span class="ic"><i data-lucide="circle-help"></i></span><h3>Online safety quiz</h3><p>Scams, passwords, updates, privacy and fake news, with real Nigerian examples.</p><span class="inline-flex items-center gap-2 font-medium text-ink">Start <i data-lucide="arrow-right" class="transition group-hover:translate-x-1"></i></span></a>
+    <a class="c group no-underline" href="selfcheck.html"><span class="ic"><i data-lucide="list-checks"></i></span><h3>Seller self-check</h3><p>Quick questions on how you run your business, with the habits to fix first.</p><span class="inline-flex items-center gap-2 font-medium text-ink">Start <i data-lucide="arrow-right" class="transition group-hover:translate-x-1"></i></span></a>
+    <a class="c group no-underline sm:col-span-2" href="intel.html"><span class="ic"><i data-lucide="radar"></i></span><h3>SafeIntel scam patterns</h3><p>The scam tricks that target sellers and phone users in Nigeria, with red flags and what to do. Report a scam privately to warn others.</p><span class="inline-flex items-center gap-2 font-medium text-ink">Browse <i data-lucide="arrow-right" class="transition group-hover:translate-x-1"></i></span></a>
   </div>
 </section>
 
 <section class="sec" id="help">
-  <div class="intro"><span class="pill">If it already happened</span><p>Acting fast limits the damage. Follow these steps in order.</p></div>
-  <ol class="sl">
-    <li><div><b>Call your bank</b><span>Use the number on your card or in the official app and ask them to block the affected account or card.</span></div></li>
-    <li><div><b>Secure your accounts</b><span>Change passwords and PINs, and turn on two-step verification for email and banking.</span></div></li>
-    <li><div><b>Keep the evidence</b><span>Save screenshots, numbers, links and receipts. Do not delete the messages.</span></div></li>
-    <li><div><b>Report and warn others</b><span>Report to the police or the relevant authority, then tell friends and family.</span></div></li>
-  </ol>
+  <div class="intro"><span class="pill">If it already happened</span><p>Clicked a bad link, shared a code or sent money? Acting fast limits the damage.</p><a class="btn out" href="check.html#first-hour">First-hour guide <i data-lucide="arrow-right"></i></a></div>
+  <div class="g2"><div class="c"><span class="ic"><i data-lucide="phone-call"></i></span><h3>Call your bank</h3><p>Use the number on your card or in the official app and ask them to block the affected account or card.</p></div><div class="c"><span class="ic"><i data-lucide="lock"></i></span><h3>Secure your accounts</h3><p>Change passwords and PINs, and turn on two-step verification for email and banking.</p></div><div class="c"><span class="ic"><i data-lucide="camera"></i></span><h3>Keep the evidence</h3><p>Save screenshots, numbers, links and receipts. Do not delete the messages.</p></div><div class="c"><span class="ic"><i data-lucide="megaphone"></i></span><h3>Report and warn others</h3><p>Report to the police or the relevant authority, then tell friends and family.</p></div></div>
 </section>
 
 <section class="sec" id="learn">
-  <div class="intro"><span class="pill">Learning centre</span><p>Eight modules, each with a short lesson, a realistic Nigerian scenario and a quiz. We are building them in stages.</p>
-  <a class="btn" href="quiz.html">Take the quiz now</a></div>
-  <div class="g2">
-    <div class="c"><h3>Phishing and smishing</h3><p>Recognise suspicious emails, links and SMS.</p><span class="tag">In development</span></div>
-    <div class="c"><h3>Online financial scams</h3><p>Spot fake payment alerts and fraudulent transfers.</p><span class="tag">In development</span></div>
-    <div class="c"><h3>Social engineering</h3><p>Understand how people get manipulated.</p><span class="tag">In development</span></div>
-    <div class="c"><h3>Password security</h3><p>Create and keep stronger passwords.</p><span class="tag">In development</span></div>
-    <div class="c"><h3>Account protection</h3><p>Use two-step verification and safe account recovery.</p><span class="tag">In development</span></div>
-    <div class="c"><h3>Digital privacy</h3><p>Protect personal and financial information.</p><span class="tag">In development</span></div>
-    <div class="c"><h3>Identity theft</h3><p>Recognise impersonation and protect your data.</p><span class="tag">In development</span></div>
-    <div class="c"><h3>Safe online business</h3><p>Secure customer chats and transactions.</p><span class="tag">In development</span></div>
-  </div>
-</section>
-
-<section class="sec" id="words">
-  <div class="intro"><span class="pill">Plain-English glossary</span><p>The words you will hear most, explained simply.</p></div>
-  <div>
-    <details class="g"><summary>Phishing</summary><p>A trick message that pretends to come from a trusted source to make you click a link or share secrets.</p></details>
-    <details class="g"><summary>Smishing</summary><p>Phishing sent by SMS. The text in our hero example is smishing.</p></details>
-    <details class="g"><summary>Social engineering</summary><p>Manipulating people, not machines, using urgency, fear, trust or greed.</p></details>
-    <details class="g"><summary>Two-step verification</summary><p>A second check, such as a code, on top of your password. It stops most account takeovers even if your password leaks.</p></details>
-  </div>
+  <div class="intro"><span class="pill">Learning centre</span><p>Nine short lessons on staying safe online, each with a Nigerian example and a quick check.</p><span class="tag">In development</span><a class="btn" href="quiz.html">Take the quiz now <i data-lucide="arrow-right"></i></a></div>
+  <div class="grid gap-3 sm:grid-cols-2"><div class="flex items-start gap-3 rounded-[22px] border border-black/5 bg-white p-4 shadow-card"><span class="ic flex-none"><i data-lucide="mail-warning"></i></span><div><h3 class="text-[16.5px] font-semibold tracking-tight">Scams and phishing</h3><p class="text-[14px] text-mut">Spot fake links, messages, calls and payment alerts before you act.</p></div></div><div class="flex items-start gap-3 rounded-[22px] border border-black/5 bg-white p-4 shadow-card"><span class="ic flex-none"><i data-lucide="key-round"></i></span><div><h3 class="text-[16.5px] font-semibold tracking-tight">Strong passwords and two-step verification</h3><p class="text-[14px] text-mut">Use unique passwords and add a second lock to email, banking and WhatsApp.</p></div></div><div class="flex items-start gap-3 rounded-[22px] border border-black/5 bg-white p-4 shadow-card"><span class="ic flex-none"><i data-lucide="smartphone"></i></span><div><h3 class="text-[16.5px] font-semibold tracking-tight">Keep your devices updated</h3><p class="text-[14px] text-mut">Install updates for your phone, apps and computer, and lock your screen.</p></div></div><div class="flex items-start gap-3 rounded-[22px] border border-black/5 bg-white p-4 shadow-card"><span class="ic flex-none"><i data-lucide="sliders-horizontal"></i></span><div><h3 class="text-[16.5px] font-semibold tracking-tight">Privacy settings that matter</h3><p class="text-[14px] text-mut">Control who sees your posts, profile and number on social media and messaging apps.</p></div></div><div class="flex items-start gap-3 rounded-[22px] border border-black/5 bg-white p-4 shadow-card"><span class="ic flex-none"><i data-lucide="badge-check"></i></span><div><h3 class="text-[16.5px] font-semibold tracking-tight">Can you trust this website or app?</h3><p class="text-[14px] text-mut">Check the address, HTTPS, reviews and permissions before you sign in or install.</p></div></div><div class="flex items-start gap-3 rounded-[22px] border border-black/5 bg-white p-4 shadow-card"><span class="ic flex-none"><i data-lucide="newspaper"></i></span><div><h3 class="text-[16.5px] font-semibold tracking-tight">Check before you share</h3><p class="text-[14px] text-mut">Recognise misinformation and verify a story, image or voice note before forwarding it.</p></div></div><div class="flex items-start gap-3 rounded-[22px] border border-black/5 bg-white p-4 shadow-card"><span class="ic flex-none"><i data-lucide="mouse-pointer-click"></i></span><div><h3 class="text-[16.5px] font-semibold tracking-tight">After a suspicious click or download</h3><p class="text-[14px] text-mut">What to do straight away: disconnect, change passwords, scan, and tell your bank.</p></div></div><div class="flex items-start gap-3 rounded-[22px] border border-black/5 bg-white p-4 shadow-card"><span class="ic flex-none"><i data-lucide="footprints"></i></span><div><h3 class="text-[16.5px] font-semibold tracking-tight">Your digital footprint</h3><p class="text-[14px] text-mut">See what you leave online, who tracks it, and how to reduce it.</p></div></div><div class="flex items-start gap-3 rounded-[22px] border border-black/5 bg-white p-4 shadow-card"><span class="ic flex-none"><i data-lucide="lock"></i></span><div><h3 class="text-[16.5px] font-semibold tracking-tight">Encryption and safe browsing</h3><p class="text-[14px] text-mut">Why HTTPS and encrypted apps protect you, and how to stay safe on public Wi-Fi.</p></div></div></div>
 </section>
 
 <section class="sec" id="series">
-  <div class="intro"><span class="pill">Cyber Trap Series</span><p>Live sessions that break down one scam at a time. Completed sessions have recordings; upcoming ones are open for sign-up.</p>
-  <a class="btn" href="series.html">All recordings and slides</a></div>
+  <div class="intro"><span class="pill">Cyber Trap Series</span><p>Live sessions that break down one scam at a time.</p><a class="btn" href="series.html">All sessions <i data-lucide="arrow-right"></i></a></div>
   <div class="g2">
-    <div class="c"><span class="tag ok">Completed</span><h3>Session 1</h3><p>Recording and slides are on the series page.</p><a href="slides/do-not-fall-for-it.pdf" download>Download slides (PDF)</a></div>
-    <div class="c"><span class="tag">Upcoming</span><h3>Session 2: The psychology behind scams that trick even smart people</h3><p>Why careful people still fall for urgency, fear, trust and greed.</p><p>Date, time and platform: to be announced.</p><button class="btn" data-role="Series updates">Get notified</button></div>
+    <div class="c"><span class="tag ok"><i data-lucide="check" class="!h-3.5 !w-3.5"></i>Completed</span><h3>How to spot scams, tricks and protect yourself online</h3><p>Held on 12 July 2025. Recording and slides are on the series page.</p><a class="inline-flex items-center gap-2 font-medium" href="slides/do-not-fall-for-it.pdf" download><i data-lucide="file-text"></i>Download slides (PDF)</a></div>
+    <div class="c"><span class="tag"><i data-lucide="calendar" class="!h-3.5 !w-3.5"></i>Upcoming</span><h3>The psychology behind scams that trick even smart people</h3><p>Why careful people still fall for urgency, fear, trust and greed. Date, time and platform to be announced.</p><button class="btn self-start justify-self-start" data-role="Series updates"><i data-lucide="bell"></i>Get notified</button></div>
   </div>
-  <p class="note" style="grid-column:1/-1">Each session page will show date, facilitator, objectives, registration, recording and participant feedback once confirmed.</p>
 </section>
 
 <section class="sec" id="programmes">
-  <div class="intro"><span class="pill">Programmes</span><p>Three tracks of work. SafeSell Nigeria is a complementary initiative focused on small online sellers.</p></div>
-  <div class="g3">
-    <div class="c"><h3>Community education</h3><p>Workshops and scam-spotting exercises for students, young people and the public.</p><span class="tag">Planned</span></div>
-    <div class="c"><h3>Digital learning</h3><p>Online campaigns, webinars, quizzes and downloadable guides.</p><span class="tag">Active</span></div>
-    <div class="c"><h3>SafeSell Nigeria</h3><p>Seller Safety &amp; Digital Trust, and Shared Security &amp; Technology. It began as the Safe Digital Businesses idea. Pilot location: Uyo, Akwa Ibom State.</p><span class="tag">In development</span><a href="safesell.html">View SafeSell Nigeria</a></div>
+  <div class="intro"><span class="pill">Programmes</span><p>Three tracks of work. SafeSell Nigeria focuses on small online sellers.</p></div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class="c"><span class="ic"><i data-lucide="school"></i></span><h3>Community education</h3><p>Workshops and scam-spotting exercises for students, young people and the public.</p><span class="tag">Planned</span></div>
+    <div class="c"><span class="ic"><i data-lucide="monitor-smartphone"></i></span><h3>Digital learning</h3><p>Online campaigns, webinars, quizzes and downloadable guides.</p><span class="tag ok">Active</span></div>
+    <a class="c group sm:col-span-2 no-underline !bg-or-soft" href="safesell.html"><span class="ic !bg-white !text-or"><i data-lucide="store"></i></span><h3 class="!text-[26px]">SafeSell Nigeria</h3><p class="max-w-[52ch]">Digital trust and safety for small online sellers: Seller Safety &amp; Digital Trust, and Shared Security &amp; Technology. Pilot in Uyo, Akwa Ibom State.</p><span class="inline-flex items-center gap-2 font-medium text-or-dark">View SafeSell <i data-lucide="arrow-right" class="transition group-hover:translate-x-1"></i></span></a>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="intro"><span class="pill">How we work</span><p>Practical, local, private and measured. Built so any community can run it.</p></div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class="c"><span class="ic"><i data-lucide="map-pin"></i></span><h3>Local and practical</h3><p>Real Nigerian examples: fake alerts, OTP calls, loan apps and forwarded rumours. Short lessons people can use the same day.</p></div>
+    <div class="c"><span class="ic"><i data-lucide="shield-check"></i></span><h3>Private by design</h3><p>Our tools run in your browser and send nothing. Sign-ups ask only for what we need, with consent.</p></div>
+    <div class="c"><span class="ic"><i data-lucide="chart-column"></i></span><h3>Measured, not guessed</h3><p>Pre and post quizzes, feedback and a follow-up after about 30 days show whether people actually learn.</p></div>
+    <div class="c"><span class="ic"><i data-lucide="repeat"></i></span><h3>Free to reuse</h3><p>Lessons, quiz, checklists and session materials are free, so schools, groups and sellers can run their own sessions.</p></div>
   </div>
 </section>
 
 <section class="sec" id="impact">
-  <div class="intro"><span class="pill">Our impact</span><p>We publish only what we can document. This page starts at our baseline and will grow with verified records.</p></div>
+  <div class="intro"><span class="pill">Our impact</span><p>We publish only what we can document, starting from our baseline.</p><a class="btn out" href="impact.html">Full evidence <i data-lucide="arrow-right"></i></a></div>
   <div>
-    <div class="stats">
-      <div class="c"><b>1</b><span>Online awareness campaign delivered</span></div>
-      <div class="c"><b>&lt;20</b><span>People reached by that campaign</span></div>
-      <div class="c"><b>Jan 2027</b><span>Pre and post assessments begin</span></div>
-      <div class="c"><b>To come</b><span>Confirmed partners</span></div>
+    <div class="grid grid-cols-2 gap-4">
+      <div class="c"><b class="text-[clamp(36px,5vw,56px)] font-semibold leading-none tracking-[-0.04em]">1</b><span class="text-sm text-mut">Online awareness campaign delivered</span></div>
+      <div class="c"><b class="text-[clamp(36px,5vw,56px)] font-semibold leading-none tracking-[-0.04em]">&lt;20</b><span class="text-sm text-mut">People reached by that campaign</span></div>
+      <div class="c"><b class="text-[clamp(28px,4vw,44px)] font-semibold leading-none tracking-[-0.04em]">Jan 2027</b><span class="text-sm text-mut">Pre and post assessments begin</span></div>
+      <div class="c"><b class="text-[clamp(28px,4vw,44px)] font-semibold leading-none tracking-[-0.04em] text-mut">To come</b><span class="text-sm text-mut">Confirmed partners</span></div>
     </div>
-    <p class="note">Baseline figures are from our own records. Attendance, quiz scores, feedback and partner names will be added only after they are verified. Photos and testimonials are published only with consent.</p>
-    <p class="note"><a href="impact.html"><b>See our full evidence, measurement and plans</b></a></p>
+    <p class="note">Baseline figures are from our own records. Attendance, quiz scores, feedback and partner names are added only after they are verified. Photos and testimonials are published only with consent.</p>
   </div>
 </section>
 
 <section class="sec" id="community">
   <div class="intro"><span class="pill">In the community</span><p>Photos from real CyberAware activities will appear here.</p></div>
   <!-- Add real photos only: img/gallery-1.jpg, gallery-2.jpg, gallery-3.jpg. Get consent before publishing identifiable people. -->
-  <div class="gg">
-    <figure><img src="img/gallery-1.jpg" alt="CyberAware activity photo 1" loading="lazy" onerror="this.remove()"><span>Photo coming soon</span></figure>
-    <figure><img src="img/gallery-2.jpg" alt="CyberAware activity photo 2" loading="lazy" onerror="this.remove()"><span>Photo coming soon</span></figure>
-    <figure><img src="img/gallery-3.jpg" alt="CyberAware activity photo 3" loading="lazy" onerror="this.remove()"><span>Photo coming soon</span></figure>
+  <div class="gg grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <figure class="relative grid aspect-[4/5] place-items-center overflow-hidden p-4 text-center text-[13px]"><img src="img/gallery-1.jpg" alt="CyberAware activity photo 1" loading="lazy" onerror="this.remove()"><span class="grid justify-items-center gap-2"><i data-lucide="image"></i>Photo coming soon</span></figure>
+    <figure class="relative grid aspect-[4/5] place-items-center overflow-hidden p-4 text-center text-[13px]"><img src="img/gallery-2.jpg" alt="CyberAware activity photo 2" loading="lazy" onerror="this.remove()"><span class="grid justify-items-center gap-2"><i data-lucide="image"></i>Photo coming soon</span></figure>
+    <figure class="relative grid aspect-[4/5] place-items-center overflow-hidden p-4 text-center text-[13px]"><img src="img/gallery-3.jpg" alt="CyberAware activity photo 3" loading="lazy" onerror="this.remove()"><span class="grid justify-items-center gap-2"><i data-lucide="image"></i>Photo coming soon</span></figure>
   </div>
 </section>
 
 <section class="sec" id="partners">
-  <div class="intro"><span class="pill">Partnerships and growth</span><p>We want schools, associations and NGOs to deliver CyberAware sessions in their own communities.</p></div>
+  <div class="intro"><span class="pill">Partnerships and growth</span><p>We want schools, associations and NGOs to run CyberAware sessions in their own communities.</p></div>
   <div class="g2">
-    <div class="c"><h3>Partners</h3><p>No confirmed partners are listed yet. We will name an organisation only with its written permission.</p></div>
-    <div class="c"><h3>Built to be repeated</h3><p>We are preparing a toolkit with a facilitator guide, slides, quiz, attendance sheet and feedback form so any community can run a session.</p></div>
-    <div class="c"><h3>Sustained by volunteers</h3><p>Trained CyberAware ambassadors, reusable materials and local partners keep sessions running at low cost.</p></div>
-    <div class="c"><h3>Share a guide</h3><p>Send our scam checklist to friends and family.</p><a class="share" id="wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+    <div class="c"><span class="ic"><i data-lucide="handshake"></i></span><h3>Partners</h3><p>No confirmed partners are listed yet. We will name an organisation only with its written permission.</p></div>
+    <div class="c"><span class="ic"><i data-lucide="repeat"></i></span><h3>Built to be repeated</h3><p>We are preparing a toolkit with a facilitator guide, slides, quiz, attendance sheet and feedback form so any community can run a session.</p></div>
+    <div class="c"><span class="ic"><i data-lucide="heart-handshake"></i></span><h3>Sustained by volunteers</h3><p>Trained CyberAware ambassadors, reusable materials and local partners keep sessions running at low cost.</p></div>
+    <div class="c"><span class="ic"><i data-lucide="share-2"></i></span><h3>Share a guide</h3><p>Send the scam quiz to friends and family.</p><a class="btn self-start justify-self-start !bg-[#1f8f4e]" id="wa" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Share on WhatsApp</a></div>
   </div>
+</section>
+
+<section class="sec" id="words">
+  <div class="intro"><span class="pill">Plain-English glossary</span><p>The words you will hear most, explained simply.</p></div>
+  <div><details class="group mb-2.5 px-5 py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-[17px] font-medium [&::-webkit-details-marker]:hidden">Phishing<i data-lucide="plus" class="text-mut transition group-open:rotate-45"></i></summary><p class="mt-2 text-[15px] text-mut">A trick message that pretends to come from a trusted source to make you click a link or share secrets.</p></details><details class="group mb-2.5 px-5 py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-[17px] font-medium [&::-webkit-details-marker]:hidden">Smishing<i data-lucide="plus" class="text-mut transition group-open:rotate-45"></i></summary><p class="mt-2 text-[15px] text-mut">Phishing sent by SMS. The text in our hero example is smishing.</p></details><details class="group mb-2.5 px-5 py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-[17px] font-medium [&::-webkit-details-marker]:hidden">Social engineering<i data-lucide="plus" class="text-mut transition group-open:rotate-45"></i></summary><p class="mt-2 text-[15px] text-mut">Manipulating people, not machines, using urgency, fear, trust or greed.</p></details><details class="group mb-2.5 px-5 py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-[17px] font-medium [&::-webkit-details-marker]:hidden">Two-step verification<i data-lucide="plus" class="text-mut transition group-open:rotate-45"></i></summary><p class="mt-2 text-[15px] text-mut">A second check, such as a code, on top of your password. It stops most account takeovers even if your password leaks.</p></details><details class="group mb-2.5 px-5 py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-[17px] font-medium [&::-webkit-details-marker]:hidden">Software update<i data-lucide="plus" class="text-mut transition group-open:rotate-45"></i></summary><p class="mt-2 text-[15px] text-mut">A fix from the maker of your phone or app. Many updates close security holes that scammers use, so install them promptly.</p></details><details class="group mb-2.5 px-5 py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-[17px] font-medium [&::-webkit-details-marker]:hidden">HTTPS<i data-lucide="plus" class="text-mut transition group-open:rotate-45"></i></summary><p class="mt-2 text-[15px] text-mut">The padlock and https:// at the start of a web address. It means the connection is encrypted. It does not prove the site is honest, so still check the address.</p></details><details class="group mb-2.5 px-5 py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-[17px] font-medium [&::-webkit-details-marker]:hidden">Encryption<i data-lucide="plus" class="text-mut transition group-open:rotate-45"></i></summary><p class="mt-2 text-[15px] text-mut">Scrambling information so only the intended person can read it. Encrypted messaging apps and HTTPS websites use it to protect you.</p></details><details class="group mb-2.5 px-5 py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-[17px] font-medium [&::-webkit-details-marker]:hidden">VPN<i data-lucide="plus" class="text-mut transition group-open:rotate-45"></i></summary><p class="mt-2 text-[15px] text-mut">A service that encrypts your internet connection. It helps on public Wi-Fi, but choose a trusted provider, not a random free app.</p></details><details class="group mb-2.5 px-5 py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-[17px] font-medium [&::-webkit-details-marker]:hidden">Misinformation<i data-lucide="plus" class="text-mut transition group-open:rotate-45"></i></summary><p class="mt-2 text-[15px] text-mut">False or misleading information shared as if it were true. Check the source before you forward it.</p></details><details class="group mb-2.5 px-5 py-4"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-[17px] font-medium [&::-webkit-details-marker]:hidden">Digital footprint<i data-lucide="plus" class="text-mut transition group-open:rotate-45"></i></summary><p class="mt-2 text-[15px] text-mut">The trail you leave online: posts, photos, searches, location and app data. Scammers use it to make their tricks believable.</p></details></div>
 </section>
 
 <section class="sec" id="resources">
   <div class="intro"><span class="pill">Trusted resources</span><p>Free guides from respected organisations.</p></div>
-  <ul class="links">
-    <li><a href="https://onlinesafety.internetsociety.org/" target="_blank" rel="noopener">Internet Society: Online Trust and Safety Hub</a></li>
-    <li><a href="https://www.internetsociety.org/learning/online-trust-and-safety/" target="_blank" rel="noopener">Free course: Online Trust and Safety</a></li>
-    <li><a href="https://gcatoolkit.org/smallbusiness/" target="_blank" rel="noopener">Global Cyber Alliance small business toolkit</a></li>
-    <li><a href="https://www.cisa.gov/resources-tools/small-business" target="_blank" rel="noopener">CISA: small business cybersecurity</a></li>
-    <li><a href="https://www.cybilportal.org/projects/cybersecurity-toolkits-for-smes-strengthening-the-cybercrime-defences-of-nigerian-small-businesses/" target="_blank" rel="noopener">Toolkits for Nigerian SMEs</a></li>
-  </ul>
+  <ul class="m-0 list-none p-0"><li><a class="group flex items-center justify-between gap-3 border-b border-line py-4 text-[16px] no-underline transition hover:pl-2" href="https://gcatoolkit.org/smallbusiness/" target="_blank" rel="noopener">Global Cyber Alliance small business toolkit<i data-lucide="arrow-up-right" class="text-mut transition group-hover:text-or"></i></a></li><li><a class="group flex items-center justify-between gap-3 border-b border-line py-4 text-[16px] no-underline transition hover:pl-2" href="https://www.cisa.gov/resources-tools/small-business" target="_blank" rel="noopener">CISA: small business cybersecurity<i data-lucide="arrow-up-right" class="text-mut transition group-hover:text-or"></i></a></li><li><a class="group flex items-center justify-between gap-3 border-b border-line py-4 text-[16px] no-underline transition hover:pl-2" href="https://www.cybilportal.org/projects/cybersecurity-toolkits-for-smes-strengthening-the-cybercrime-defences-of-nigerian-small-businesses/" target="_blank" rel="noopener">Toolkits for Nigerian SMEs<i data-lucide="arrow-up-right" class="text-mut transition group-hover:text-or"></i></a></li></ul>
 </section>
 
-<section class="sec" id="join" style="border:0">
-  <div class="intro"><span class="pill">Get involved</span><p>Choose how to take part. After you sign up, we take you to the right WhatsApp group.</p></div>
-  <div class="roles">
-    <button data-role="Community"><strong>Learn with us</strong><span>Get alerts, tips and invitations to sessions.</span></button>
-    <button data-role="Volunteer"><strong>Volunteer</strong><span>Help run sessions and outreach.</span></button>
-    <button data-role="Sponsor/Partner"><strong>Partner or sponsor</strong><span>Back a session or train your people or customers.</span></button>
+<section class="mt-6 overflow-hidden rounded-[36px] bg-ink px-6 py-14 text-center text-white sm:px-12 sm:py-20" id="join">
+  <span class="pill !border-white/10 !bg-white/10 !text-white/80">Get involved</span>
+  <h2 class="mx-auto mt-5 max-w-[18ch] text-[clamp(32px,5vw,60px)] font-semibold leading-[1] tracking-[-0.045em]">Help your community spot the trap.</h2>
+  <p class="mx-auto mt-4 max-w-[48ch] text-white/65">Choose how to take part. After you sign up, we take you to the right WhatsApp group.</p>
+  <div class="mx-auto mt-10 grid max-w-[900px] gap-3 text-left sm:grid-cols-3">
+    <button class="group grid cursor-pointer gap-2 rounded-[24px] border border-white/10 bg-white/5 p-6 text-left font-[inherit] text-white transition hover:-translate-y-1 hover:border-or hover:bg-white/10" data-role="Community"><i data-lucide="bell-ring" class="text-or"></i><strong class="text-xl font-semibold tracking-tight">Learn with us</strong><span class="text-sm text-white/60">Get alerts, tips and invitations to sessions.</span></button>
+    <button class="group grid cursor-pointer gap-2 rounded-[24px] border border-white/10 bg-white/5 p-6 text-left font-[inherit] text-white transition hover:-translate-y-1 hover:border-or hover:bg-white/10" data-role="Volunteer"><i data-lucide="hand-heart" class="text-or"></i><strong class="text-xl font-semibold tracking-tight">Volunteer</strong><span class="text-sm text-white/60">Help run sessions and outreach.</span></button>
+    <button class="group grid cursor-pointer gap-2 rounded-[24px] border border-white/10 bg-white/5 p-6 text-left font-[inherit] text-white transition hover:-translate-y-1 hover:border-or hover:bg-white/10" data-role="Sponsor/Partner"><i data-lucide="handshake" class="text-or"></i><strong class="text-xl font-semibold tracking-tight">Partner or sponsor</strong><span class="text-sm text-white/60">Back a session or train your people or customers.</span></button>
   </div>
 </section>
 </main>
@@ -264,10 +350,10 @@ footer .l{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
 <footer>
   <div>&copy; <span id="yr"></span> CyberAware Initiative. Site by <a href="https://lightupdesignz.com" target="_blank" rel="noopener">Lightup Designz</a>.</div>
   <div class="l">
-    <a href="impact.html">Impact and evidence</a> &middot; <a href="privacy.html">Privacy notice</a>
-    <a href="mailto:cyberawareinitiativeofficial@gmail.com">Email</a>
-    <a href="https://x.com/cyberawareinit" target="_blank" rel="noopener">X</a>
-    <a href="https://www.linkedin.com/company/cyberaware-initiative/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="impact.html">Impact and evidence</a><a href="privacy.html">Privacy notice</a>
+    <a class="inline-flex items-center gap-1.5" href="mailto:cyberawareinitiativeofficial@gmail.com"><i data-lucide="mail"></i>Email</a>
+    <a class="inline-flex items-center gap-1.5" href="https://x.com/cyberawareinit" target="_blank" rel="noopener"><i data-lucide="at-sign"></i>X</a>
+    <a class="inline-flex items-center gap-1.5" href="https://www.linkedin.com/company/cyberaware-initiative/" target="_blank" rel="noopener"><i data-lucide="linkedin"></i>LinkedIn</a>
   </div>
 </footer>
 </div>
@@ -321,6 +407,25 @@ f.onsubmit=e=>{
   fetch(`${URL_}?role=${encodeURIComponent(role)}&name=${encodeURIComponent(f.name.value.trim())}&email=${encodeURIComponent(f.email.value.trim())}&phone=${encodeURIComponent(f.phone.value.trim())}&consent=yes`,{method:'GET',mode:'no-cors'})
     .finally(()=>{location.href=WA[role]||WA.Community});
 };
+</script>
+
+<!-- Lucide icons and scroll reveal (same in every page) -->
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+(() => {
+  if (window.lucide) lucide.createIcons();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const els = [...document.querySelectorAll('main > section, main > header, .hero, .c, .rv')];
+  document.documentElement.classList.add('rvjs');
+  els.forEach(e => {
+    e.classList.add('rv');
+    if (e.classList.contains('c')) e.style.transitionDelay = ([...e.parentNode.children].indexOf(e) % 4) * 70 + 'ms';
+  });
+  const io = new IntersectionObserver(list => list.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(e => io.observe(e));
+})();
 </script>
 </body>
 </html>

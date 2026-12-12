@@ -3,239 +3,433 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SafeSell | CyberAware Initiative</title>
-<meta name="description" content="SafeSell helps small businesses and online sellers spot scams, secure their accounts and deal safely with customers.">
-<meta property="og:title" content="SafeSell | CyberAware Initiative">
-<meta property="og:description" content="Practical, plain-language scam protection for small online sellers in Nigeria. Pilot in Uyo, Akwa Ibom.">
-<meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>SafeSell Nigeria | Digital trust and safety for small online sellers</title>
+<meta name="description" content="SafeSell Nigeria helps small online sellers recognise scams, protect their accounts and build customer trust.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d1b26;--card:#eaf0f5;--ink:#0d1b26;--mut:#4a5b6b;--soft:#fff;--gold:#c9962f;--goldl:#e3b95a;--line:#d5dee6;--gd:#7a5410;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a141d;--card:#14283a;--ink:#e9eff5;--mut:#9db0c2;--soft:#1b3248;--line:#243a4e;--gd:#e3b95a}}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{background:radial-gradient(800px 420px at 85% 0,rgba(201,150,47,.2),transparent 60%),var(--bg);color:var(--ink);font:400 16px/1.55 Outfit,system-ui,sans-serif;padding:clamp(10px,3vw,40px)}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.page{max-width:1100px;margin:auto;background:var(--card);padding:clamp(12px,2.6vw,30px);border-radius:4px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#0d1b26;color:#fff;border:0;border-radius:999px;padding:11px 22px;font:500 15px Outfit,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{background:#e3b95a;color:#1b1304}}
-.btn.gold{background:var(--gold);color:#1b1304}.btn.gold:hover{background:var(--goldl)}
-.btn.out{background:none;color:var(--ink);border:1px solid var(--line)}.btn.out:hover{border-color:var(--gold)}
-@media(hover:hover){.btn:hover{transform:translateY(-1px)}}
-.pill{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;color:var(--ink);justify-self:start;align-self:start}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(12px,2vw,20px)}
-nav .lg{font-size:22px;font-weight:500;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center}
-nav .btn{padding:9px 18px;font-size:14px}
-.lg img{height:100px;width:auto;max-width:180px;object-fit:contain;display:block}
-@media(max-width:480px){.lg img{height:34px}}
-.hero{border-radius:26px;color:#fff;padding:clamp(30px,6vw,64px) clamp(18px,4vw,44px);display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(20px,4vw,44px);align-items:center;background:radial-gradient(600px 320px at 85% 8%,rgba(201,150,47,.38),transparent 65%),linear-gradient(160deg,#14283a,#0d1b26)}
-@media(max-width:860px){.hero{grid-template-columns:1fr}}
-.hero .st{display:inline-block;font-size:13px;font-weight:500;padding:3px 14px;border:1px solid var(--goldl);color:var(--goldl);border-radius:999px;margin-bottom:16px}
-.hero h1{font-weight:300;font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.025em;margin-bottom:12px}
-.hero .tg{font-size:clamp(19px,2.2vw,24px);color:var(--goldl);font-weight:400;margin-bottom:14px;line-height:1.3}
-.hero .lead{font-weight:300;font-size:clamp(15px,1.5vw,17px);opacity:.92;max-width:54ch;margin-bottom:24px}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.hero .btn.out{color:#fff;border-color:rgba(255,255,255,.4)}
-.facts{display:grid;gap:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:24px;backdrop-filter:blur(10px)}
-.facts dt{font-size:13px;opacity:.7}.facts dd{margin:2px 0 0}
-.sec{display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(20px,3vw,32px);padding:clamp(36px,6vw,60px) 0;border-bottom:1px solid var(--line)}
-.sec:last-of-type{border-bottom:0}
-@media(max-width:900px){.sec{grid-template-columns:1fr}}
-@media(min-width:901px){.sec .intro{position:sticky;top:20px;align-self:start}}
-.intro{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
-.intro p{font-size:clamp(19px,2vw,23px);line-height:1.4;letter-spacing:-.01em}
-.why p{color:var(--mut);margin-bottom:14px}
-.big{font-size:clamp(22px,2.6vw,30px);line-height:1.25;font-weight:300;border-left:4px solid var(--gold);padding-left:20px;margin-top:20px;color:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-@media(max-width:640px){.cards{grid-template-columns:1fr}}
-.c{background:var(--soft);border:1px solid var(--line);border-radius:26px;padding:24px;transition:transform .3s,box-shadow .3s}
-@media(hover:hover){.c:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(13,27,38,.5)}}
-.c b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#0d1b26;color:var(--goldl);font-weight:500}
-.c h3{font-weight:500;font-size:22px;margin:12px 0 6px}.c p{color:var(--mut);font-size:15px}
-.goals{list-style:none;padding:0;display:grid;gap:10px;margin-bottom:22px}
-.goals li{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:18px;padding:14px 18px}
-.note{color:var(--mut);font-size:14px;margin-top:16px}
-details{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:16px 20px}details+details{margin-top:10px}
-summary{cursor:pointer;font-weight:500;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--gd);font-size:24px;line-height:1}
-details[open] summary:after{content:"\2212"}
-details p{color:var(--mut);font-size:15.5px;margin-top:10px;max-width:70ch}details p b{color:var(--ink);font-weight:500}
-.ck{background:var(--soft);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,28px)}
+/* Page-only styles. Shared styles are in the Tailwind block at the end of the head. */
+.tl{list-style:none;padding:0;display:grid;gap:12px;border-left:2px solid var(--gold);margin-left:8px}
+.tl li{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-left:18px;position:relative}
+.tl li:before{content:"";position:absolute;left:-28px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.tl b{display:block;font-weight:500}
+.tl span{color:var(--mut);font-size:15px}
+.tl small{color:var(--gd);font-weight:500;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stats .c{text-align:center}
+.stats b{font-size:clamp(26px,3.4vw,34px);font-weight:400}
+.stats span{font-size:14px;color:var(--mut)}
+.cats{list-style:none;padding:0;display:grid;gap:6px;margin-top:6px}
+details{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:16px 20px}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:500;font-size:18px}
+details p{color:var(--mut);font-size:15.5px;margin-top:10px;max-width:70ch}
+details p b{color:var(--ink);font-weight:500}
+.ck,.fm,.thx{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px)}
 .ck .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
 .ck .bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:12px 0 14px}
-.ck .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.ck .bar i{display:block;height:100%;width:0;background:var(--gold)}
 .ck label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
 .ck label:first-of-type{border-top:0}
 .ck input{width:20px;height:20px;margin-top:3px;accent-color:#c9962f;flex-shrink:0}
 .ck input:checked+span{color:var(--mut);text-decoration:line-through}
-.ck .cta{margin-top:18px}
-.oc{display:flex;gap:36px;flex-wrap:wrap;margin-bottom:26px}.oc b{display:block;font-size:44px;font-weight:300;color:var(--gd);line-height:1.1}.oc span{font-size:14px;color:var(--mut)}
-.ms{list-style:none;padding:0}
-.ms li{position:relative;padding:0 0 26px 38px;border-left:2px solid var(--line);margin-left:10px}
-.ms li:last-child{border-left-color:transparent;padding-bottom:0}
-.ms li:before{content:"";position:absolute;left:-11px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--card);border:2px solid var(--line)}
-.ms li.dn:before{background:var(--gold);border-color:var(--gold)}
-.ms li.now:before{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,150,47,.28)}
-.ms h3{font-weight:500;font-size:20px}.ms p{color:var(--mut);font-size:15px}.ms small{color:var(--gd);font-weight:500;font-size:13px}
-.join{margin:clamp(16px,3vw,28px) 0 0;border-radius:26px;color:#fff;text-align:center;padding:clamp(34px,6vw,64px) clamp(18px,4vw,40px);background:radial-gradient(500px 280px at 85% 0,rgba(201,150,47,.38),transparent 65%),linear-gradient(160deg,#14283a,#0d1b26)}
-.join h2{font-weight:300;font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;margin-bottom:12px}
-.join p{font-weight:300;max-width:50ch;margin:0 auto 24px;opacity:.92}
-.join .cta{justify-content:center}.join .btn.out{color:#fff;border-color:rgba(255,255,255,.4)}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px 0 6px;color:var(--mut);font-size:14px}
-footer a{text-decoration:none}
-[hidden]{display:none!important}
-.fm{background:var(--soft);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,28px)}
-.fm .f{margin-bottom:20px}.fm .f>b{display:block;font-weight:500;margin-bottom:8px}.fm .f small{color:var(--mut);font-weight:400}
-.fm input[type=text],.fm input[type=number],.fm input[type=tel],.fm select,.fm textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.fm .f{margin-bottom:18px}
+.fm .f>b,.fm .f>label{display:block;font-weight:500;margin-bottom:8px}
+.fm small{color:var(--mut);font-weight:400}
+.fm input[type=number],.fm input[type=tel],.fm select,.fm textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
 .fm textarea{min-height:90px;resize:vertical}
-.fm .o{display:flex;flex-wrap:wrap;gap:8px}.fm .o label{position:relative}
+.fm .o{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0}
+.fm .o legend{font-weight:500;margin-bottom:8px;padding:0}
+.fm .o label{position:relative}
 .fm .o input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .fm .o span{display:block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .fm .o input:checked+span{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .fm .o input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
-.fm .cs{display:flex;gap:10px;align-items:flex-start;font-weight:500}.fm .cs input{width:20px;height:20px;margin-top:3px;accent-color:#c9962f;flex-shrink:0}
+.fm .cs{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.fm .cs input{width:20px;height:20px;margin-top:3px;accent-color:#c9962f;flex-shrink:0}
 .fm .err{color:#b72e25;font-weight:500;min-height:1.4em}
-.thx{background:var(--soft);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,40px)}.thx h3{font-weight:500;font-size:24px;margin-bottom:8px}
+.ms{list-style:none;padding:0;display:grid;gap:10px}
+.ms li{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:14px 18px;border-left:4px solid var(--line)}
+.ms li.dn{border-left-color:var(--gold)}
+.ms li.now{border-left-color:#2f7d4f}
+.ms b{display:block;font-weight:500}
+.ms span{color:var(--mut);font-size:15px}
+.ms small{color:var(--gd);font-weight:500;font-size:13px}
 [hidden]{display:none!important}
-@media(max-width:520px){.page{padding:12px}.hero,.join{border-radius:20px}.cta .btn{width:100%}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
-@media print{body{background:#fff;padding:0}.page{box-shadow:none;background:#fff;max-width:none}nav,.hero,.join,footer,#why,#what,#scams,#plan,#progress,#seller-form,.ck .bar,.ck .cta,#pr{display:none!important}.sec{display:block;border:0}.ck{border:0}}
+@media print{main>section:not(#checklist),.ck .bar,.ck .top button{display:none!important}}
+</style>
+<!-- Tailwind CSS (Play CDN). The config and shared styles below are the same in every page. -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = {
+  corePlugins: { preflight: false },
+  theme: {
+    extend: {
+      colors: {
+        ink: '#111113', mut: '#62656f', line: '#ebebee', soft: '#f5f5f4', paper: '#fafaf9',
+        or: { DEFAULT: '#f47c1c', light: '#ff9a45', soft: '#fff1e5', dark: '#b4520a' },
+        navy: '#1d3557', bad: { DEFAULT: '#a2321f', soft: '#fdecea' },
+      },
+      fontFamily: { sans: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'] },
+      boxShadow: {
+        card: '0 1px 0 rgba(17,17,19,.04),0 12px 32px -18px rgba(17,17,19,.18)',
+        lift: '0 2px 0 rgba(17,17,19,.04),0 30px 60px -30px rgba(17,17,19,.35)',
+        float: '0 24px 40px -22px rgba(17,17,19,.45)',
+        glow: '0 10px 24px -12px rgba(244,124,28,.85)',
+      },
+      keyframes: { marquee: { to: { transform: 'translateX(-50%)' } } },
+      animation: { marquee: 'marquee 38s linear infinite' },
+    },
+  },
+};
+</script>
+<style type="text/tailwindcss">
+/* Shared CyberAware styles (Framer-style look), written with Tailwind @apply. */
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: #fafaf9; --card: #fff; --ink: #111113; --mut: #62656f; --soft: #f5f5f4; --line: #ebebee;
+    --gold: #f47c1c; --goldl: #ff9a45; --gd: #b4520a; --pill: #111113; --pt: #fff; --rd: #b3392a;
+    --or: #f47c1c; --orl: #fff1e5; --ok: #1e6b3a; --okb: #e5f5eb; --no: #b3392a; --nob: #fbe9e6;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; border-width: 0; border-style: solid; border-color: #ebebee; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-paper font-sans text-base leading-relaxed text-ink; overflow-x: clip; }
+  a { color: inherit; }
+  :focus-visible { @apply rounded-md outline outline-2 outline-offset-[3px] outline-or; }
+  input[type=checkbox], input[type=radio] { accent-color: #f47c1c; }
+  table { @apply w-full border-collapse overflow-hidden rounded-2xl bg-white text-[15px] shadow-card; }
+  th, td { @apply border-b border-line px-4 py-3 text-left text-mut; }
+  th { @apply font-medium text-ink; }
+  [data-lucide] { width: 1.15em; height: 1.15em; stroke-width: 1.8; flex: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+}
+
+@layer components {
+  .skip { @apply absolute -left-[999px] top-2 z-[200] rounded-lg bg-white px-3.5 py-2 text-black; }
+  .skip:focus { @apply left-2; }
+  .page { @apply mx-auto max-w-[1200px] px-4 pb-6 sm:px-8; }
+
+  /* Buttons */
+  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent bg-ink px-5 py-3 text-[15px] font-medium text-white no-underline transition duration-300 hover:-translate-y-0.5 hover:shadow-lift disabled:cursor-not-allowed disabled:opacity-50; font-family: inherit; }
+  .btn.gold { @apply bg-or text-white shadow-glow hover:bg-or-light; }
+  .btn.out, .btn.l { @apply border-line bg-white text-ink hover:border-ink/20; }
+
+  /* Floating glass nav */
+  nav { @apply sticky top-3 z-50 my-3 flex items-center justify-between gap-3 rounded-full border border-black/5 bg-white/75 py-2 pl-5 pr-2 shadow-card backdrop-blur-xl; }
+  .lg { @apply flex items-center text-[19px] font-semibold tracking-tight no-underline; }
+  .lg img { @apply h-10 w-auto max-w-[160px] object-contain; }
+  nav > .btn { @apply !py-2.5; }
+  nav ul { @apply m-0 flex list-none gap-0.5 p-0; }
+  nav ul a { @apply block whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] text-mut no-underline transition hover:bg-soft hover:text-ink max-[1180px]:px-2 max-[1180px]:text-sm; }
+  nav ul .mi { @apply hidden; }
+  .mb { @apply ml-auto hidden cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink; font-family: inherit; }
+
+  /* Page heroes: big, tight, centred type */
+  .hero { @apply mx-auto max-w-[980px] px-2 pb-6 pt-14 text-center text-ink sm:pt-24; }
+  .hero h1 { @apply mx-auto mb-5 max-w-[16ch] font-semibold leading-[.98] tracking-[-0.045em]; font-size: clamp(40px, 7vw, 84px); text-wrap: balance; }
+  .hero p, .hero .lead { @apply mx-auto max-w-[56ch] text-mut; font-size: clamp(16px, 1.6vw, 19px); }
+  .hero .cta, .cta { @apply mt-7 flex flex-wrap justify-center gap-2.5; }
+  .hero .tag { @apply mb-5; }
+
+  /* Sections */
+  .sec { @apply grid grid-cols-1 gap-6 border-t border-line py-14 md:py-24 lg:grid-cols-[1fr_1.6fr] lg:gap-12; }
+  .intro { @apply flex flex-col items-start gap-4 lg:sticky lg:top-28 lg:self-start; }
+  .intro p { @apply font-medium leading-[1.12] tracking-[-0.03em]; font-size: clamp(24px, 3vw, 38px); text-wrap: balance; }
+  .pill { @apply inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-[13px] font-medium text-mut no-underline shadow-card; }
+  .pill::before { content: ""; @apply h-1.5 w-1.5 rounded-full bg-or; }
+  .tag { @apply inline-flex items-center gap-1.5 justify-self-start rounded-full bg-or-soft px-3 py-1 text-[12.5px] font-medium text-or-dark; }
+  .tag.ok, .tag.done { @apply bg-[#e5f5eb] text-[#1e6b3a]; }
+  .g2, .g3 { @apply grid grid-cols-1 gap-4; }
+  .g2 { @apply sm:grid-cols-2; }
+  .g3 { @apply md:grid-cols-3; }
+  .c { @apply grid content-start gap-2.5 rounded-[26px] border border-black/5 bg-white p-6 shadow-card transition duration-500 hover:-translate-y-1 hover:shadow-lift; }
+  .c h3 { @apply text-[21px] font-semibold tracking-tight; }
+  .c p, .c li { @apply text-[15px] text-mut; }
+  .c ul { @apply grid gap-1 pl-[18px]; }
+  .ic { @apply grid h-11 w-11 place-items-center rounded-2xl bg-soft text-ink; }
+  .ic [data-lucide], .ic svg { @apply h-5 w-5; }
+  .note { @apply mt-3 text-sm text-mut; }
+  .tw { @apply overflow-x-auto; }
+  footer { @apply mt-10 flex flex-wrap justify-between gap-4 border-t border-line pt-8 text-sm text-mut; }
+  footer a { @apply no-underline hover:text-ink; }
+  footer .l { @apply flex flex-wrap gap-4; }
+
+  /* Page widgets in the new look */
+  .facts { @apply border border-line bg-white text-ink shadow-card; }
+  .ck, .fm, .thx, details, .res, .sl li, .roles button, .tl li, .ms li, .box { @apply rounded-[22px] border border-black/5 bg-white shadow-card; }
+  .c p b { @apply text-or-dark; }
+  .c p.dd { @apply rounded-2xl bg-or-soft; }
+  .roles button:hover { @apply border-or bg-or-soft text-ink; }
+  .tl { @apply border-l-or; }
+  .tl li::before { @apply bg-or; }
+  .gg figure { @apply rounded-[26px] border border-dashed border-[#d6d6db] text-mut; background: linear-gradient(160deg, #f5f5f4, #ececea); }
+  .fl { @apply text-mut; background: radial-gradient(260px 180px at 80% 10%, #fff1e5, transparent 70%), #f5f5f4; }
+  .fl b { @apply text-or; }
+  .ck .bar i, #cb { @apply bg-or; }
+  .o label:has(input:checked), .modes label:has(input:checked) { @apply border-or bg-or-soft; }
+  #m { background: rgba(17, 17, 19, .45); backdrop-filter: blur(6px); }
+
+  /* No numbering: step lists and answer options get a mark instead of a number or letter */
+  .sl { counter-reset: none !important; }
+  .sl li::before, .opt::before { content: "" !important; background: #111113 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/15px no-repeat !important; }
+  .opt::before { background: #fff !important; border: 2px solid #d6d6db; width: 20px !important; height: 20px !important; }
+
+  /* Scroll reveal (added by the script at the end of the page) */
+  .rvjs .rv { opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1), filter .8s; }
+  .rvjs .rv.in { opacity: 1; transform: none; filter: none; }
+}
+
+@media (max-width: 1000px) {
+  nav ul { @apply hidden; }
+  .mb { @apply inline-flex; }
+  nav ul.o { @apply absolute left-0 right-0 top-[calc(100%+8px)] flex flex-col rounded-3xl border border-line bg-white p-3 shadow-lift; }
+  nav ul.o a { @apply px-4 py-3 text-[17px] text-ink; }
+  nav ul.o .mi { @apply block; }
+}
+@media (max-width: 520px) {
+  .hero .cta .btn { @apply w-full; }
+  nav { @apply pl-4; }
+}
+@media print {
+  nav { position: static; box-shadow: none; }
+  .rvjs .rv { opacity: 1 !important; transform: none !important; filter: none !important; }
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="page">
-<nav><a class="lg" href="index.html" aria-label="CyberAware home"><img src="img/cyberlogo.png" alt="CyberAware" onerror="this.replaceWith(document.createTextNode('CyberAware'))"></a><a class="btn out" href="index.html#projects">&larr; All projects</a></nav>
+<nav aria-label="Main"><a class="lg" href="index.html" aria-label="CyberAware home"><img src="img/cyberlogo.png" alt="CyberAware" onerror="this.replaceWith(document.createTextNode('CyberAware'))"></a><a class="btn out" href="index.html#programmes"><i data-lucide="arrow-left"></i>Back to home</a></nav>
 
-<header class="hero">
-<div><span class="st" id="status"></span><h1 id="name"></h1><p class="tg" id="tagline"></p><p class="lead" id="summary"></p>
-<div class="cta"><a class="btn gold" href="index.html#join">Get involved</a><a class="btn out" href="#checklist">Try the seller checklist</a><a class="btn out" id="sv" hidden>Share your scam story</a></div></div>
-<dl class="facts" id="facts"></dl>
-</header>
+<main id="main">
+<header class="hero"><span class="tag">In development &middot; Pilot: Uyo, Akwa Ibom State</span>
+<h1>SafeSell Nigeria</h1>
+<p>Digital trust and safety for small online sellers: spot scams, protect your accounts and payments, and know what to do if something goes wrong.</p>
+<div class="cta"><a class="btn gold" href="index.html#join">Get involved</a><a class="btn out" href="check.html">Check a suspicious message</a><a class="btn out" href="#checklist">Seller safety checklist</a></div></header>
 
-<section class="sec why" id="why"><div class="intro"><span class="pill">Why it exists</span><p>Small sellers carry every decision about accounts, payments and customers alone.</p></div>
-<div><p id="whytext"></p><p>Scammers know this. They copy customers, fake payment alerts, clone pages and pressure sellers to act before they think. Most of these tricks work because of speed and trust, not because the seller is careless.</p><p class="big">One convincing scam can cost a small business its money and its customers' trust.</p></div></section>
+<section class="sec" id="why">
+  <div class="intro"><span class="pill">Why SafeSell</span><p>Small sellers handle money and customer messages on their phones every day, often with no security guidance.</p></div>
+  <div class="g2">
+    <div class="c"><h3>Fake payment alerts</h3><p>A customer shows a transfer screenshot or alert that was never real.</p></div>
+    <div class="c"><h3>Impersonation</h3><p>Fake customers, fake bank officers and cloned accounts.</p></div>
+    <div class="c"><h3>Account takeover</h3><p>Stolen WhatsApp, social media and bank accounts through OTP and link tricks.</p></div>
+    <div class="c"><h3>No plan for incidents</h3><p>Many sellers do not know what to do in the first hour after a scam.</p></div>
+  </div>
+</section>
 
-<section class="sec" id="what"><div class="intro"><span class="pill">What we are doing</span><p>Practical help for sellers, in plain language. No technical background needed.</p></div><div class="cards" id="acts"></div></section>
+<section class="sec" id="history">
+  <div class="intro"><span class="pill">How SafeSell began</span><p>SafeSell grew from a simple idea: help small sellers stay safe online.</p></div>
+  <div>
+    <ol class="tl">
+      <li><small>October 2026</small><b>Safe Digital Businesses</b><span>We developed the idea of helping Nigerian small businesses operate more safely online, through practical trust and safety education.</span></li>
+      <li><small>November 2026</small><b>SafeSell takes shape</b><span>The idea became a focused trust and safety initiative for small online businesses.</span></li>
+      <li><small>December 2026</small><b>Two programmes</b><span>We set out two programmes: Seller Safety &amp; Digital Trust, and Shared Security &amp; Technology.</span></li>
+      <li><small>2027 (planned)</small><b>Pilot and development</b><span>Run the Uyo pilot, document results, and build shared open resources.</span></li>
+    </ol>
+    <p class="note">SafeSell is an independent initiative that works alongside CyberAware.</p>
+  </div>
+</section>
 
-<section class="sec" id="plan"><div class="intro"><span class="pill">Goals and results</span><p>What we want to change, and how we will know it worked.</p></div><div><ul class="goals" id="goals"></ul><div class="cards" id="meas"></div><p class="note" id="plannote"></p></div></section>
+<section class="sec" id="programmes">
+  <div class="intro"><span class="pill">Two programmes</span><p>The tools programme builds on the education programme, so what we teach becomes tools others can reuse.</p></div>
+  <div>
+    <div class="g2">
+      <div class="c"><span class="tag"><i data-lucide="graduation-cap"></i>Education &middot; In development</span><h3>Seller Safety &amp; Digital Trust</h3><p>Education and practical guidance for small sellers.</p>
+        <ul><li>Safety and trust education</li><li>Business security checklists</li><li>Scam, phishing and impersonation prevention</li><li>Incident-response guidance</li></ul></div>
+      <div class="c"><span class="tag ok"><i data-lucide="wrench"></i>Tools &middot; Early versions live</span><h3>Shared Security &amp; Technology</h3><p>Reusable resources and open tools for small businesses.</p>
+        <ul><li>A lightweight digital resource hub</li><li>Reusable security tools, starting with <a href="check.html">SafeCheck</a></li><li>Scam prevention and incident guidance, shared with other groups</li></ul></div>
+    </div>
+    <h3 style="font-weight:500;font-size:19px;margin:24px 0 10px">From the original idea to today</h3>
+    <div class="tw"><table><thead><tr><th>Original Safe Digital Businesses concept</th><th>Now part of</th></tr></thead><tbody>
+      <tr><td>Safety education</td><td>Seller Safety &amp; Digital Trust</td></tr>
+      <tr><td>Business security checklists</td><td>Seller Safety &amp; Digital Trust</td></tr>
+      <tr><td>Scam and phishing prevention</td><td>Both programmes</td></tr>
+      <tr><td>Incident-response guidance</td><td>Both programmes</td></tr>
+      <tr><td>Lightweight resource hub</td><td>Shared Security &amp; Technology</td></tr>
+      <tr><td>Reusable security tools</td><td>Shared Security &amp; Technology</td></tr></tbody></table></div>
+  </div>
+</section>
 
-<section class="sec" id="scams"><div class="intro"><span class="pill">Common scams</span><p>The scams sellers face most. Open each one to see how it works and what to do instead.</p></div><div id="sc"></div></section>
 
-<section class="sec" id="checklist"><div class="intro"><span class="pill">Seller safety checklist</span><p>Tick what you already do. Aim to tick everything, one habit at a time.</p></div>
-<div class="ck"><div class="top"><span id="cc">0 of 0 done</span><button class="btn out" id="pr" type="button">Print or save as PDF</button></div><div class="bar"><i id="cb"></i></div><div id="cl"></div><div class="cta"><a class="btn gold" href="index.html#join">Join the seller community</a></div></div></section>
+<section class="sec" id="scams">
+  <div class="intro"><span class="pill">Common scams</span><p>The scams sellers face most. Open each one to see how it works and what to do instead.</p></div>
+  <div>
+    <details><summary>Fake payment alert</summary><p>The buyer shows a screenshot or forwards an SMS saying money was sent, then pushes you to release the goods fast. <b>What to do:</b> only trust your own bank app or account statement. Release items after the money shows there. <b>In Pidgin:</b> no release goods until money enter your account.</p></details>
+    <details><summary>Overpayment and refund trick</summary><p>A buyer "accidentally" sends too much and asks you to refund the difference. The first payment later fails or is reversed. <b>What to do:</b> do not refund until the original payment is confirmed and settled in your account.</p></details>
+    <details><summary>Fake customer who wants to "verify" you</summary><p>Someone asks for your OTP, PIN or a login link "to send payment" or "to confirm your business". <b>What to do:</b> nobody needs your OTP or PIN to pay you. Stop replying and block the contact.</p></details>
+    <details><summary>Impersonation and cloned pages</summary><p>Scammers copy your name, photos and page, then collect money from your customers. <b>What to do:</b> tell customers your official page names, pin them, report fake pages and warn your community quickly.</p></details>
+    <details><summary>Account takeover</summary><p>A link, a fake "support" message or a leaked password gives someone control of your page or business email. <b>What to do:</b> turn on multifactor authentication, use a unique password for your email and limit who can manage your pages.</p></details>
+    <details><summary>Fake delivery or rider requests</summary><p>A "rider" or "agent" asks you to pay extra fees, share codes or move the chat elsewhere. <b>What to do:</b> use trusted delivery partners, keep chats on the platform and never pay fees to unknown numbers.</p></details>
+    <p class="note">Got a message you are not sure about? <a href="check.html"><b>Check it with SafeCheck</b></a>. Already caught out? See <a href="check.html#first-hour"><b>what to do in the first hour</b></a>.</p>
+  </div>
+</section>
 
-<section class="sec" id="seller-form"><div class="intro"><span class="pill">Share your story</span><p>Sell online? Tell us about the scams you have seen. It takes about 3 minutes and is anonymous.</p></div>
-<div><form class="fm" id="sf" name="safesell-seller" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="safesell-seller"><p hidden><label>Leave this empty <input name="bot-field"></label></p>
-<div class="f"><label class="cs"><input type="checkbox" name="consent" value="Yes" required><span>I agree that my answers can be used anonymously to improve SafeSell. Please do not write your full name.</span></label></div>
-<div class="f"><b>What do you sell?</b><select name="business_type"><option value="">Choose</option><option>Fashion</option><option>Beauty</option><option>Food</option><option>Phones and gadgets</option><option>Events</option><option>Other</option></select></div><div class="f"><b>Where do you sell?</b><div class="o"><label><input type="checkbox" name="platforms" value="Instagram"><span>Instagram</span></label><label><input type="checkbox" name="platforms" value="WhatsApp"><span>WhatsApp</span></label><label><input type="checkbox" name="platforms" value="Facebook"><span>Facebook</span></label><label><input type="checkbox" name="platforms" value="TikTok"><span>TikTok</span></label><label><input type="checkbox" name="platforms" value="Market stall"><span>Market stall</span></label><label><input type="checkbox" name="platforms" value="Other"><span>Other</span></label></div></div><div class="f"><b>How long have you been selling?</b><select name="years_selling"><option value="">Choose</option><option>Under 1 year</option><option>1 to 3 years</option><option>Over 3 years</option></select></div><div class="f"><b>Has anyone tried to scam you online?</b><select name="targeted"><option value="">Choose</option><option>Yes, and it worked</option><option>Yes, but I caught it</option><option>No</option></select></div><div class="f"><b>If yes, what kind of scam?</b><select name="scam_type"><option value="">Choose</option><option>Fake payment alert</option><option>Overpayment or refund</option><option>Cloned page</option><option>Account takeover</option><option>OTP or phishing</option><option>Fake delivery or rider</option><option>Other</option></select></div><div class="f"><b>Briefly, what happened? <small>optional</small></b><textarea name="story" maxlength="800"></textarea></div><div class="f"><b>About how much did you lose, in naira? <small>optional</small></b><input type="number" name="loss_naira" min="0" inputmode="numeric"></div><div class="f"><b>Did you report it to anyone?</b><select name="reported"><option value="">Choose</option><option>No one</option><option>My bank</option><option>The platform</option><option>The police</option><option>Friends or a group</option></select></div><div class="f"><b>How do you confirm payment before releasing goods?</b><select name="payment_check"><option value="">Choose</option><option>My own bank app</option><option>The alert SMS</option><option>A screenshot from the buyer</option><option>Other</option></select></div><div class="f"><b>Do you use two-step verification on WhatsApp or Instagram?</b><select name="two_step"><option value="">Choose</option><option>Yes</option><option>No</option><option>Not sure</option></select></div><div class="f"><b>Would you attend a free 2-hour safety workshop in Uyo?</b><select name="workshop"><option value="">Choose</option><option>Yes</option><option>Maybe</option><option>No</option></select></div><div class="f"><b>Which format would you use?</b><select name="format"><option value="">Choose</option><option>WhatsApp cards</option><option>Short videos</option><option>Workshop</option><option>Other</option></select></div><div class="f"><b>Your WhatsApp number <small>optional, only for workshop invitations</small></b><input type="tel" name="whatsapp" autocomplete="tel"></div><div class="f"><b>May we quote your story anonymously?</b><div class="o"><label><input type="radio" name="quote_permission" value="Yes"><span>Yes</span></label><label><input type="radio" name="quote_permission" value="No"><span>No</span></label></div></div><p class="err" id="sferr" role="alert"></p><button class="btn gold" type="submit">Send my answers</button></form>
-<div class="thx" id="thx" hidden><h3>Thank you</h3><p>Your answers help us build safety tips that fit real life for sellers. Join the scam alert group below to hear about workshops.</p></div></div></section>
+<section class="sec" id="checklist">
+  <div class="intro"><span class="pill">Seller safety checklist</span><p>Tick what you already do. Aim to tick everything, one habit at a time.</p></div>
+  <div class="ck"><div class="top"><span id="cc">0 of 12 done</span><button class="btn out" id="pr" type="button">Print or save as PDF</button></div><div class="bar"><i id="cb"></i></div>
+  <div id="cl">
+    <label><input type="checkbox"><span>Turn on multifactor authentication for your business email, social pages and bank or payment accounts.</span></label>
+    <label><input type="checkbox"><span>Use a unique, strong password for your business email, since it can reset everything else.</span></label>
+    <label><input type="checkbox"><span>Never share an OTP, PIN or login link with anyone, including people who say they are support.</span></label>
+    <label><input type="checkbox"><span>Confirm every payment in your own bank app, never from a screenshot or a text alone.</span></label>
+    <label><input type="checkbox"><span>Tell customers your official page and account names, and check regularly for lookalike pages.</span></label>
+    <label><input type="checkbox"><span>Keep business and personal accounts separate.</span></label>
+    <label><input type="checkbox"><span>Limit who can manage your pages, and remove people who no longer work with you.</span></label>
+    <label><input type="checkbox"><span>Use trusted delivery options, and be careful with strangers who rush you.</span></label>
+    <label><input type="checkbox"><span>Save chats, receipts and screenshots whenever something feels wrong.</span></label>
+    <label><input type="checkbox"><span>Know who to tell: your bank, the platform and your seller community.</span></label>
+    <label><input type="checkbox"><span>Keep your phone and business apps updated, and lock your screen.</span></label>
+    <label><input type="checkbox"><span>Check the privacy settings on your business pages and WhatsApp.</span></label>
+  </div>
+  <p class="note">Your ticks stay on this device. For a scored version, take the <a href="selfcheck.html"><b>seller security self-check</b></a>.</p></div>
+</section>
 
-<section class="sec" id="progress"><div class="intro"><span class="pill">Progress</span><p>We share where the project stands, so sellers, partners and supporters can see it move.</p></div><div><div class="oc" id="oc"></div><ol class="ms" id="ms"></ol></div></section>
+<section class="sec" id="evidence">
+  <div class="intro"><span class="pill">Evidence dashboard</span><p>Aggregated, verified figures only. We never publish names or personal details.</p></div>
+  <div>
+    <div class="stats">
+      <div class="c"><b data-k="sellers">&mdash;</b><span>Sellers engaged</span></div>
+      <div class="c"><b data-k="workshops">&mdash;</b><span>Workshops held</span></div>
+      <div class="c"><b data-k="participants">&mdash;</b><span>Workshop participants</span></div>
+      <div class="c"><b data-k="surveys">&mdash;</b><span>Survey responses</span></div>
+      <div class="c"><b data-k="checklists">&mdash;</b><span>Self-checks completed</span></div>
+    </div>
+    <div class="c" style="margin-top:12px"><h3>Scam types reported by sellers</h3><ul class="cats" id="cats"></ul></div>
+    <p class="note" id="vf"></p>
+  </div>
+</section>
 
-<section class="join" id="involved"><h2>Be part of SafeSell</h2><p>Sell online? Want to volunteer or back the pilot? Join us and be first to hear about sessions and scam alerts.</p>
-<div class="cta"><a class="btn gold" href="index.html#join">Join, volunteer or partner</a><a class="btn out" target="_blank" rel="noopener" id="wa" href="#">Join the scam alert group</a></div></section>
+<section class="sec" id="baseline">
+  <div class="intro"><span class="pill">Do sellers improve?</span><p>We measure habits before and after, so we can show change, not just attendance.</p></div>
+  <div>
+    <div class="tw"><table><thead><tr><th>Seller practice we measure</th><th>At the start</th><th>After about 30 days</th></tr></thead><tbody>
+      <tr><td>Confirms payments in their own bank app</td><td>To be measured</td><td>To be measured</td></tr>
+      <tr><td>Uses two-step verification on key accounts</td><td>To be measured</td><td>To be measured</td></tr>
+      <tr><td>Never shares OTPs, PINs or BVN</td><td>To be measured</td><td>To be measured</td></tr>
+      <tr><td>Has a plan for the first hour after a scam</td><td>To be measured</td><td>To be measured</td></tr></tbody></table></div>
+    <p class="note">The same short survey is used at the start and again after about 30 days, with consent. We publish only combined results. Try the early version of the <a href="selfcheck.html"><b>seller security self-check</b></a>.</p>
+  </div>
+</section>
 
-<footer><div>&copy; <span id="yr"></span> CyberAware Initiative.</div><a href="index.html#projects">Back to all projects</a></footer>
+
+<section class="sec" id="seller-form">
+  <div class="intro"><span class="pill">Share your story</span><p>Sell online? Tell us about the scams you have seen. It takes about 3 minutes and is anonymous.</p></div>
+  <div><form class="fm" id="sf" name="safesell-seller" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="safesell-seller"><p hidden><label>Leave this empty <input name="bot-field"></label></p>
+  <div class="f"><label class="cs"><input type="checkbox" name="consent" value="Yes" required><span>I agree that my answers can be used anonymously to improve SafeSell. Please do not write your full name.</span></label></div>
+  <div class="f"><label for="f1">What do you sell?</label><select id="f1" name="business_type"><option value="">Choose</option><option>Fashion</option><option>Beauty</option><option>Food</option><option>Phones and gadgets</option><option>Events</option><option>Other</option></select></div>
+  <fieldset class="f o"><legend>Where do you sell?</legend><label><input type="checkbox" name="platforms" value="Instagram"><span>Instagram</span></label><label><input type="checkbox" name="platforms" value="WhatsApp"><span>WhatsApp</span></label><label><input type="checkbox" name="platforms" value="Facebook"><span>Facebook</span></label><label><input type="checkbox" name="platforms" value="TikTok"><span>TikTok</span></label><label><input type="checkbox" name="platforms" value="Market stall"><span>Market stall</span></label><label><input type="checkbox" name="platforms" value="Other"><span>Other</span></label></fieldset>
+  <div class="f"><label for="f2">How long have you been selling?</label><select id="f2" name="years_selling"><option value="">Choose</option><option>Under 1 year</option><option>1 to 3 years</option><option>Over 3 years</option></select></div>
+  <div class="f"><label for="f3">Has anyone tried to scam you online?</label><select id="f3" name="targeted"><option value="">Choose</option><option>Yes, and it worked</option><option>Yes, but I caught it</option><option>No</option></select></div>
+  <div class="f"><label for="f4">If yes, what kind of scam?</label><select id="f4" name="scam_type"><option value="">Choose</option><option>Fake payment alert</option><option>Overpayment or refund</option><option>Cloned page</option><option>Account takeover</option><option>OTP or phishing</option><option>Fake delivery or rider</option><option>Other</option></select></div>
+  <div class="f"><label for="f5">Briefly, what happened? <small>optional</small></label><textarea id="f5" name="story" maxlength="800"></textarea></div>
+  <div class="f"><label for="f6">About how much did you lose, in naira? <small>optional</small></label><input id="f6" type="number" name="loss_naira" min="0" inputmode="numeric"></div>
+  <div class="f"><label for="f7">Did you report it to anyone?</label><select id="f7" name="reported"><option value="">Choose</option><option>No one</option><option>My bank</option><option>The platform</option><option>The police</option><option>Friends or a group</option></select></div>
+  <div class="f"><label for="f8">How do you confirm payment before releasing goods?</label><select id="f8" name="payment_check"><option value="">Choose</option><option>My own bank app</option><option>The alert SMS</option><option>A screenshot from the buyer</option><option>Other</option></select></div>
+  <div class="f"><label for="f9">Do you use two-step verification on WhatsApp or Instagram?</label><select id="f9" name="two_step"><option value="">Choose</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+  <div class="f"><label for="f10">Would you attend a free 2-hour safety workshop in Uyo?</label><select id="f10" name="workshop"><option value="">Choose</option><option>Yes</option><option>Maybe</option><option>No</option></select></div>
+  <div class="f"><label for="f11">Which format would you use?</label><select id="f11" name="format"><option value="">Choose</option><option>WhatsApp cards</option><option>Short videos</option><option>Workshop</option><option>Other</option></select></div>
+  <div class="f"><label for="f12">Your WhatsApp number <small>optional, only for workshop invitations</small></label><input id="f12" type="tel" name="whatsapp" autocomplete="tel"></div>
+  <fieldset class="f o"><legend>May we quote your story anonymously?</legend><label><input type="radio" name="quote_permission" value="Yes"><span>Yes</span></label><label><input type="radio" name="quote_permission" value="No"><span>No</span></label></fieldset>
+  <p class="err" id="sferr" role="alert"></p><button class="btn gold" type="submit">Send my answers</button></form>
+  <div class="thx" id="thx" hidden><h3>Thank you</h3><p>Your answers help us build safety tips that fit real life for sellers. <a href="https://chat.whatsapp.com/DvLdWaUKiFF3x1mwnqbDOj?mode=ems_copy_t" target="_blank" rel="noopener">Join the scam alert group</a> to hear about workshops.</p></div>
+  <p class="note">Answers go to CyberAware organisers only. We publish combined totals, never names or numbers. See the <a href="privacy.html">privacy notice</a>.</p></div>
+</section>
+
+<section class="sec" id="progress">
+  <div class="intro"><span class="pill">Progress</span><p>Where the pilot stands, so sellers, partners and supporters can see it move.</p></div>
+  <ol class="ms">
+    <li class="dn"><b>Project brief published</b><span>We defined who SafeSell serves and what it will teach.</span><br><small>Done</small></li>
+    <li class="dn"><b>Seller safety checklist</b><span> A simple checklist sellers can use today, on this page.</span><br><small>Done</small></li>
+    <li class="dn"><b>SafeCheck message checker, early version</b><span> A free tool that flags scam warning signs, running on the seller's phone.</span><br><small>Done</small></li>
+    <li class="now"><b>Seller interviews in Uyo</b><span> Listening to sellers about the scams they face, so the toolkit fits real life.</span><br><small>In progress</small></li>
+    <li><b>First seller session in Uyo</b><span> A practical session for business owners and online sellers.</span><br><small>Date to be announced</small></li>
+    <li><b>Seller scam alert community</b><span> A group where sellers share scams as they happen.</span><br><small>Planned</small></li>
+    <li><b>Pilot review and next steps</b><span> We review what worked and decide how to reach more sellers.</span><br><small>Planned</small></li>
+  </ol>
+</section>
+
+
+<section class="sec" id="principles">
+  <div class="intro"><span class="pill">How we build</span><p>Tools that sellers control, that respect privacy, and that others can reuse.</p></div>
+  <div class="g2">
+    <div class="c"><span class="ic"><i data-lucide="smartphone"></i></span><h3>Runs on the seller's phone</h3><p>The checklist, self-check and message checker work in the browser. What a seller types stays on their device.</p></div>
+    <div class="c"><span class="ic"><i data-lucide="shield-check"></i></span><h3>Privacy by design</h3><p>We collect the least data we can, ask for consent, and publish only combined totals. No accounts, no tracking.</p></div>
+    <div class="c"><span class="ic"><i data-lucide="users"></i></span><h3>Shaped by sellers</h3><p>Seller interviews and testing in Uyo decide what we build next and how it is worded, in English and Pidgin.</p></div>
+    <div class="c"><span class="ic"><i data-lucide="repeat"></i></span><h3>Free to reuse</h3><p>Checklists, guides and tools are free, so other communities and seller groups can adapt them.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="tech">
+  <div class="intro"><span class="pill">Technical development</span><p>We build in small steps, with privacy and security designed in from the start.</p></div>
+  <div>
+    <div class="g2">
+      <div class="c"><span class="tag">Early version &middot; Live</span><h3>SafeCheck</h3><p>A <a href="check.html">message checker</a> that flags scam warning signs, plus the <a href="selfcheck.html">seller self-check</a> and <a href="#checklist">checklist</a>. All run on the seller's own phone and send nothing.</p></div>
+      <a class="c group no-underline" href="intel.html"><span class="tag">Early version &middot; Live</span><h3>SafeIntel</h3><p>A verified library of scam patterns and alerts that sellers report, shared as combined information.</p><span class="inline-flex items-center gap-2 font-medium text-ink">Open SafeIntel <i data-lucide="arrow-right" class="transition group-hover:translate-x-1"></i></span></a>
+      <div class="c"><span class="tag">Early version &middot; Live</span><h3>SafeResponse</h3><p><a href="check.html#first-hour">First-hour guidance</a> after a scam: who to call, what evidence to keep and how to recover accounts.</p></div>
+      <div class="c"><h3>Our privacy and security rules</h3><ul><li>Collect the least data we can</li><li>No personal details in public data</li><li>Publish reusable parts openly where safe</li><li>Test with real sellers before wider release</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="status">
+  <div class="intro"><span class="pill">Where we are</span><p>We share only what we can document.</p></div>
+  <div class="g2">
+    <div class="c"><h3>Confirmed</h3><ul><li>The concept and two-programme structure</li><li>Pilot location: Uyo, Akwa Ibom State</li><li>Scam education through CyberAware, including the quiz and Cyber Trap Series</li><li>Early tools live on this site: the checklist, self-check, SafeCheck and SafeResponse</li></ul></div>
+    <div class="c"><h3>Still to come</h3><ul><li>Pilot dates and seller numbers</li><li>The full resource hub, and testing the tools with sellers</li><li>Partner names, added only with permission</li><li>Pilot results and feedback</li></ul></div>
+  </div>
+  <p class="note" style="grid-column:1/-1">CyberAware is the digital safety awareness initiative that works alongside SafeSell.</p>
+</section>
+
+<section class="sec" id="join">
+  <div class="intro"><span class="pill">Take part</span><p>Sellers, volunteers and partners are welcome.</p></div>
+  <div class="g2">
+    <div class="c"><h3>Are you a small seller?</h3><p>Join the community to hear about pilot sessions and get scam alerts.</p><a class="btn gold" href="index.html#join">Join the community</a></div>
+    <div class="c"><h3>Volunteer or partner</h3><p>Help us reach sellers in Uyo, or support the work.</p><a class="btn" href="mailto:cyberawareinitiativeofficial@gmail.com">Email us</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div>&copy; <span id="yr"></span> CyberAware Initiative. <a href="impact.html">Impact and evidence</a> &middot; <a href="privacy.html">Privacy notice</a></div><a href="index.html">Back to the homepage</a></footer>
 </div>
-
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
 <script>
-const $=s=>document.querySelector(s),
-esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('#yr').textContent=new Date().getFullYear();
-
-/* ===== PROJECT DETAILS (EDIT HERE) =====
-   This block is the whole template: copy the file, change this block, done.
-   Optional fields (programme, survey, objectives, measures, outcomes) hide themselves when empty.
-   milestones: done:true = finished, now:true = happening now.
-   outcomes: add real numbers only, e.g. {value:"40",label:"sellers reached"}. */
-const PROJECT={
-status:"In development",
-name:"SafeSell",
-tagline:"Helping small online sellers spot scams and protect their businesses.",
-summary:"SafeSell is a CyberAware project that gives small businesses and online sellers practical, plain-language skills to recognise scams, secure their business accounts, detect impersonation and handle suspicious customer interactions.",
-why:"Small businesses often have no IT support, so every decision about accounts, payments and customers falls on the owner. Simple habits make a big difference.",
-audience:"Small businesses and online sellers",
-location:"Uyo, Akwa Ibom State (pilot)",
-programme:"Internet Society Fellowship project (application in progress)",
-focus:["Scam awareness","Account security","Impersonation","Safe customer dealings"],
-activities:[
- {t:"Hands-on sessions",d:"Practical sessions for small business owners and online sellers."},
- {t:"Simple checklists",d:"Simple checklists for securing business accounts and pages."},
- {t:"Spot the fake",d:"Guidance on spotting fake customers and impersonation attempts."},
- {t:"Community alerts",d:"A community group for sharing scam alerts."}],
-objectives:[
- "Sellers check payments in their own bank app before releasing goods.",
- "Sellers turn on two-step verification for their business email and social accounts.",
- "Sellers can spot and report cloned pages and fake customers.",
- "Other communities can reuse the toolkit, in English and Pidgin, for free."],
-measures:[
- {t:"Knowledge",d:"A short survey before and after each session."},
- {t:"Practice",d:"A follow-up after 4 to 6 weeks on what sellers actually changed."},
- {t:"Stories",d:"Real cases of scams avoided, shared with permission."},
- {t:"Reach",d:"How many sellers attend and how many join the alert group."}],
-planNote:"Targets are set after our seller interviews, so every number we publish is real.",
-survey:"#seller-form", /* the on-page seller form; or a full link to an outside form */
-milestones:[
- {label:"Project brief published",text:"We defined who SafeSell serves and what it will teach.",done:true},
- {label:"Seller safety checklist",text:"A simple checklist sellers can use today, on this page.",done:true},
- {label:"Seller interviews in Uyo",text:"Listening to sellers about the scams they face, so the toolkit fits real life.",now:true,date:"In progress"},
- {label:"First seller session in Uyo",text:"A practical session for business owners and online sellers.",date:"Date to be announced"},
- {label:"Seller scam alert community",text:"A group where sellers share scams as they happen.",date:"Planned"},
- {label:"Pilot review and next steps",text:"We review what worked and decide how to reach more sellers.",date:"Planned"}],
-outcomes:[],
-whatsapp:"https://chat.whatsapp.com/DvLdWaUKiFF3x1mwnqbDOj?mode=ems_copy_t"
-};
-
-const SCAMS=[
-["Fake payment alert","The buyer shows a screenshot or forwards an SMS saying money was sent, then pushes you to release the goods fast. <b>What to do:</b> only trust your own bank app or account statement. Release items after the money shows there. <b>In Pidgin:</b> no release goods until money enter your account."],
-["Overpayment and refund trick","A buyer 'accidentally' sends too much and asks you to refund the difference. The first payment later fails or is reversed. <b>What to do:</b> do not refund until the original payment is confirmed and settled in your account."],
-["Fake customer who wants to 'verify' you","Someone asks for your OTP, PIN or a login link 'to send payment' or 'to confirm your business'. <b>What to do:</b> nobody needs your OTP or PIN to pay you. Stop replying and block the contact."],
-["Impersonation and cloned pages","Scammers copy your name, photos and page, then collect money from your customers. <b>What to do:</b> tell customers your official page names, pin them, report fake pages and warn your community quickly."],
-["Account takeover","A link, a fake 'support' message or a leaked password gives someone control of your page or business email. <b>What to do:</b> turn on multifactor authentication, use a unique password for your email and limit who can manage your pages."],
-["Fake delivery or rider requests","A 'rider' or 'agent' asks you to pay extra fees, share codes or move the chat elsewhere. <b>What to do:</b> use trusted delivery partners, keep chats on the platform and never pay fees to unknown numbers."]];
-
-const CHECK=[
-"Turn on multifactor authentication for your business email, social pages and bank or payment accounts.",
-"Use a unique, strong password for your business email, since it can reset everything else.",
-"Never share an OTP, PIN or login link with anyone, including people who say they are support.",
-"Confirm every payment in your own bank app, never from a screenshot or a text alone.",
-"Tell customers your official page and account names, and check regularly for lookalike pages.",
-"Keep business and personal accounts separate.",
-"Limit who can manage your pages, and remove people who no longer work with you.",
-"Use trusted delivery options, and be careful with strangers who rush you.",
-"Save chats, receipts and screenshots whenever something feels wrong.",
-"Know who to tell: your bank, the platform and your seller community."];
-
-const P=PROJECT;
-$('#status').textContent=P.status;$('#name').textContent=P.name;$('#tagline').textContent=P.tagline;$('#summary').textContent=P.summary;$('#whytext').textContent=P.why;
-document.title=P.name+' | CyberAware Initiative';
-$('#facts').innerHTML=[['Focus',(P.focus||[]).join(', ')],['Who it is for',P.audience],['Where',P.location],['Programme',P.programme],['Status',P.status]].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('');
-$('#acts').innerHTML=P.activities.map((a,i)=>`<div class="c"><b>${i+1}</b><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p></div>`).join('');
-const hasPlan=(P.objectives||[]).length||(P.measures||[]).length;
-if(hasPlan){
- $('#goals').innerHTML=(P.objectives||[]).map(g=>`<li>${esc(g)}</li>`).join('');
- $('#meas').innerHTML=(P.measures||[]).map((m,i)=>`<div class="c"><b>${i+1}</b><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p></div>`).join('');
- if(P.planNote)$('#plannote').textContent=P.planNote;
-}else $('#plan').remove();
-$('#sc').innerHTML=SCAMS.map(s=>`<details><summary>${esc(s[0])}</summary><p>${s[1]}</p></details>`).join('');
-$('#oc').innerHTML=(P.outcomes||[]).map(o=>`<div><b>${esc(o.value)}</b><span>${esc(o.label)}</span></div>`).join('');
-if(!(P.outcomes||[]).length)$('#oc').remove();
-$('#ms').innerHTML=P.milestones.map(m=>`<li class="${m.done?'dn':m.now?'now':''}"><h3>${esc(m.label)}</h3><p>${esc(m.text||'')}</p>${m.done?'<small>Done</small>':m.date?`<small>${esc(m.date)}</small>`:''}</li>`).join('');
-$('#wa').href=P.whatsapp;
-if(P.survey){const sv=$('#sv');sv.href=P.survey;sv.hidden=false;if(/^https?:/.test(P.survey)){sv.target='_blank';sv.rel='noopener'}}
-
-$('#cl').innerHTML=CHECK.map((t,i)=>`<label><input type="checkbox" data-i="${i}"><span>${esc(t)}</span></label>`).join('');
-function upd(){const a=[...document.querySelectorAll('#cl input')],d=a.filter(x=>x.checked).length;$('#cc').textContent=d+' of '+a.length+' done';$('#cb').style.width=d/a.length*100+'%'}
-$('#cl').onchange=upd;upd();
-$('#pr').onclick=()=>window.print();
-const sf=$('#sf');
-sf.addEventListener('submit',async e=>{e.preventDefault();const b=sf.querySelector('button[type=submit]');b.disabled=true;$('#sferr').textContent='';
+const EV={sellers:null,workshops:null,participants:null,surveys:null,checklists:null,categories:[],verifiedOn:""};
+document.querySelectorAll('[data-k]').forEach(e=>{const v=EV[e.dataset.k];if(v==null){e.nextElementSibling.textContent+=' (not yet recorded)'}else e.textContent=v});
+document.getElementById('cats').innerHTML=EV.categories.length?EV.categories.map(c=>'<li>'+c.name+': '+c.count+'</li>').join(''):'<li>Listed after our pilot surveys.</li>';
+document.getElementById('vf').textContent=EV.verifiedOn?'Last verified: '+EV.verifiedOn:'Nothing has been verified yet, so no figures are shown. We will not publish estimates.';
+</script>
+<script>
+const cl=document.getElementById('cl'),K='ss-checklist';
+const boxes=[...cl.querySelectorAll('input')];
+try{const s=JSON.parse(localStorage.getItem(K)||'[]');boxes.forEach((b,i)=>b.checked=!!s[i])}catch(e){}
+function upd(){const d=boxes.filter(x=>x.checked).length;document.getElementById('cc').textContent=d+' of '+boxes.length+' done';document.getElementById('cb').style.width=d/boxes.length*100+'%';try{localStorage.setItem(K,JSON.stringify(boxes.map(b=>b.checked)))}catch(e){}}
+cl.onchange=upd;upd();
+document.getElementById('pr').onclick=()=>window.print();
+const sf=document.getElementById('sf');
+sf.addEventListener('submit',async e=>{e.preventDefault();const b=sf.querySelector('button[type=submit]');b.disabled=true;document.getElementById('sferr').textContent='';
  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(sf)).toString()});
- if(!r.ok)throw new Error('x');sf.hidden=true;$('#thx').hidden=false;$('#thx').scrollIntoView({block:'center'})}
- catch(x){$('#sferr').textContent='Could not send. Check your connection and try again.';b.disabled=false}});
-
+ if(!r.ok)throw new Error('x');sf.hidden=true;const t=document.getElementById('thx');t.hidden=false;t.scrollIntoView({block:'center'})}
+ catch(x){document.getElementById('sferr').textContent='Could not send. Check your connection and try again.';b.disabled=false}});
+</script>
+<!-- Lucide icons and scroll reveal (same in every page) -->
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+(() => {
+  if (window.lucide) lucide.createIcons();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const els = [...document.querySelectorAll('main > section, main > header, .hero, .c, .rv')];
+  document.documentElement.classList.add('rvjs');
+  els.forEach(e => {
+    e.classList.add('rv');
+    if (e.classList.contains('c')) e.style.transitionDelay = ([...e.parentNode.children].indexOf(e) % 4) * 70 + 'ms';
+  });
+  const io = new IntersectionObserver(list => list.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(e => io.observe(e));
+})();
 </script>
 </body>
 </html>
